@@ -622,6 +622,56 @@
   .tp-idx { font-size: 12px; color: rgba(200,220,200,.6); letter-spacing: 2px; min-width: 70px; }
   .tp-close { margin-top: 16px; font-size: 12px; color: #7d8f84; cursor: pointer; letter-spacing: 2px; }
   .tp-close:hover { color: #dff; }
+
+  /* ===== 📰 更新日志 ===== */
+  #upd {
+    position: fixed; inset: 0; z-index: 640;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(3,6,10,.86); backdrop-filter: blur(5px);
+  }
+  #upd.show { display: flex; }
+  .upd-box {
+    width: min(680px, 92vw); max-height: 86vh; display: flex; flex-direction: column;
+    background: linear-gradient(160deg, rgba(18,22,16,.99), rgba(8,10,7,.99));
+    border: 1px solid rgba(255,212,59,.30); border-radius: 16px;
+    box-shadow: 0 30px 90px rgba(0,0,0,.85); overflow: hidden;
+  }
+  .upd-head {
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px 20px 14px; border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .upd-ver {
+    font-size: 11px; letter-spacing: 2px; color: #ffd84d; padding: 3px 9px;
+    border-radius: 20px; background: rgba(255,212,59,.10); border: 1px solid rgba(255,212,59,.30);
+  }
+  .upd-title { font-size: 16px; letter-spacing: 3px; color: #f2f8ee; font-weight: bold; }
+  .upd-close {
+    margin-left: auto; width: 30px; height: 30px; border-radius: 8px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: #9fb3a8; border: 1px solid rgba(255,255,255,.12);
+  }
+  .upd-close:hover { background: rgba(255,255,255,.08); color: #fff; }
+  .upd-body { flex: 1; overflow-y: auto; padding: 16px 20px 8px; }
+  .upd-sec { margin-bottom: 16px; }
+  .upd-sec h3 {
+    font-size: 13px; letter-spacing: 2px; color: #ffd84d; margin-bottom: 8px;
+  }
+  .upd-row { display: flex; gap: 9px; padding: 5px 0; font-size: 12.5px; line-height: 1.7; color: #c6d8c8; }
+  .upd-row .i { width: 20px; text-align: center; flex: none; }
+  .upd-row b { color: #eafaf0; }
+  .upd-note {
+    margin: 4px 0 12px; padding: 9px 11px; border-radius: 9px;
+    background: rgba(255,212,59,.06); border: 1px solid rgba(255,212,59,.16);
+    font-size: 12px; color: #cfe3cf; line-height: 1.9;
+  }
+  .upd-note b { color: #ffd84d; }
+  .upd-foot { padding: 10px 20px 16px; }
+  .upd-ok {
+    display: block; width: 100%; padding: 11px 0; border-radius: 10px; cursor: pointer;
+    background: linear-gradient(135deg, #57b45f, #2f7a38); color: #fff;
+    font-size: 14px; letter-spacing: 4px; border: 1px solid rgba(120,255,140,.35);
+  }
+  .upd-ok:hover { filter: brightness(1.08); }
 </style>
 </head>
 <body>
@@ -650,6 +700,7 @@
   <button class="mini-btn" id="upgBtn">⭐ 强化</button>
   <button class="mini-btn" id="achBtn">🏅 成就</button>
   <button class="mini-btn" id="tipBtn">💡 提示</button>
+  <button class="mini-btn" id="updBtn">📰 更新日志</button>
 </div>
 
 <div id="zoomers">
@@ -750,6 +801,40 @@
       <div class="ac-close" id="achClose">✕</div>
     </div>
     <div class="ac-body" id="achBody"></div>
+  </div>
+</div>
+
+
+<div id="upd">
+  <div class="upd-box">
+    <div class="upd-head">
+      <span class="upd-ver">V2.2</span>
+      <span class="upd-title">更 新 日 志</span>
+      <div class="upd-close" id="updClose">✕</div>
+    </div>
+    <div class="upd-body">
+      <div class="upd-sec">
+        <h3>新 增 系 统</h3>
+        <div class="upd-row"><span class="i">📖</span><div><b>图鉴</b>——防御塔、怪物、英雄三分页。塔按通关进度解锁，怪物见过一次即收录。</div></div>
+        <div class="upd-row"><span class="i">⭐</span><div><b>星之祭坛</b>——39 颗星强化四条线：塔 6 级、英雄 5 级、援兵 4 级、陨石 3 级，可随时重置返还。</div></div>
+        <div class="upd-row"><span class="i">🎚️</span><div><b>难度选择</b>——简单 / 正常 / 困难三档，只影响怪物血量与伤害。</div></div>
+        <div class="upd-row"><span class="i">🏅</span><div><b>成就</b>——30 个，其中 6 个各奖励 0.5 ⭐。</div></div>
+        <div class="upd-row"><span class="i">💡</span><div><b>战略提示</b>——28 条，每次一条，可翻页。</div></div>
+      </div>
+      <div class="upd-sec">
+        <h3>调 整</h3>
+        <div class="upd-row"><span class="i">🚚</span><div>运输车、全视之眼不再是 BOSS 级单位，但仍<b>免疫秒杀</b>。</div></div>
+        <div class="upd-row"><span class="i">👹</span><div>只保留五只真 BOSS：歪贺人、歪树人、空军将领、走狗湛、歪星人。</div></div>
+        <div class="upd-row"><span class="i">🚩</span><div>旗子按最高通关难度变色：<b style="color:#5be08a">绿=简单</b>、<b style="color:#f3c33f">金=正常</b>、<b style="color:#ff7b6b">红=困难</b>。</div></div>
+      </div>
+      <div class="upd-sec">
+        <h3>星 星 怎 么 来</h3>
+        <div class="upd-note">
+          13 关 × 最多 3 星 = 36 ⭐　+　6 个成就奖励 3 ⭐　=　进最终关前刚好 <b>39 ⭐</b> 点满全部强化
+        </div>
+      </div>
+    </div>
+    <div class="upd-foot"><button class="upd-ok" id="updOk">知 道 了</button></div>
   </div>
 </div>
 
@@ -878,6 +963,24 @@ function tipOpen() {
   tipShow(Math.floor(Math.random() * TIPS.length));
 }
 function tipClose() { document.getElementById('tipsPanel').classList.remove('show'); }
+
+
+// ==================== 📰 更新日志 ====================
+const UPD_VER = '2.2';
+function updOpen() {
+  var el = document.getElementById('upd');
+  if (!el) return;
+  el.classList.add('show');
+  el.style.display = 'flex';
+}
+function updClose() {
+  var el2 = document.getElementById('upd');
+  if (el2) { el2.classList.remove('show'); el2.style.display = 'none'; }
+  if (state.seenUpdate !== UPD_VER) {
+    state.seenUpdate = UPD_VER;
+    writeSave();
+  }
+}
 
 // ==================== 🏅 成就 ====================
 const ACH = [
@@ -2178,6 +2281,7 @@ function loadSave() {
     state.ach = (d.ach && typeof d.ach === 'object') ? d.ach : {};
     state.hardCleared = Array.isArray(d.hardCleared) ? d.hardCleared : [];
     state.diffCleared = (d.diffCleared && typeof d.diffCleared === 'object') ? d.diffCleared : {};
+    state.seenUpdate = d.seenUpdate || '';
   } else {
     state.cleared = 0;
     state.stars = {};
@@ -2189,6 +2293,7 @@ function loadSave() {
     state.ach = {};
     state.hardCleared = [];
     state.diffCleared = {};
+    state.seenUpdate = '';
   }
 }
 
@@ -2209,6 +2314,7 @@ function writeSave() {
       ach: state.ach || {},
       hardCleared: state.hardCleared || [],
       diffCleared: state.diffCleared || {},
+      seenUpdate: state.seenUpdate || '',
     }));
   } catch (e) {}
 }
@@ -2687,6 +2793,26 @@ document.getElementById('btnOut').onclick = () => zoomAt(W / 2, H / 2, 0.8);
 document.querySelectorAll('.diff-btn').forEach(b => b.addEventListener('click', (e) => { e.stopPropagation(); diffSet(b.dataset.d); }));
 diffApplyUI();
 document.getElementById('tipBtn').addEventListener('click', tipOpen);
+document.getElementById('updBtn').addEventListener('click', (e) => { e.stopPropagation(); updOpen(); });
+(function () {
+  function closeUpd() {
+    var el = document.getElementById('upd');
+    if (el) { el.classList.remove('show'); el.style.display = 'none'; }
+    try {
+      var sv = JSON.parse(localStorage.getItem('earthDefense.campaign.v1') || '{}') || {};
+      sv.v = 1;
+      sv.seenUpdate = '2.2';
+      localStorage.setItem('earthDefense.campaign.v1', JSON.stringify(sv));
+    } catch (e) {}
+    try { if (state) state.seenUpdate = '2.2'; } catch (e) {}
+  }
+  var ok = document.getElementById('updOk');
+  var cl = document.getElementById('updClose');
+  var mask = document.getElementById('upd');
+  if (ok) ok.addEventListener('click', closeUpd);
+  if (cl) cl.addEventListener('click', closeUpd);
+  if (mask) mask.addEventListener('click', function (e) { if (e.target === mask) closeUpd(); });
+})();
 document.getElementById('tpPrev').addEventListener('click', () => tipShow(tipIdx - 1));
 document.getElementById('tpNext').addEventListener('click', () => tipShow(tipIdx + 1));
 document.getElementById('tpClose').addEventListener('click', tipClose);
@@ -4321,6 +4447,9 @@ const subEl = document.querySelector('#hud .subtitle');
 if (subEl) subEl.textContent = '战 役 地 图 · 三 幕 十 三 关 · ' + MAP_VER;
 resize();
 updateHud();
+
+// 新版本首次进入：自动展示更新日志
+if (state.seenUpdate !== UPD_VER) setTimeout(updOpen, 1200);
 
 // 从关卡返回时不要重放开场镜头
 if (location.search.indexOf('back=1') >= 0) {
