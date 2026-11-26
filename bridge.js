@@ -496,19 +496,19 @@ window.__campaignBridge = 1;
             var gg = (typeof game !== 'undefined') ? game : null;
             if (!gg) return;
 
-            // M1 震波：1.8 格击退 + 眩晕
+            // M1 震波：范围内眩晕 + 减速（不击退，避免把人推出坑）
             if (u.meteor >= 1) {
               var R = CELL * 1.8;
               for (var i = 0; i < gg.enemies.length; i++) {
                 var e = gg.enemies[i];
                 if (!e.alive || e.hp <= 0) continue;
                 var dx = e.x - tx, dy = e.y - ty, d = Math.sqrt(dx * dx + dy * dy);
-                if (d > R || d < 0.01) continue;
-                var push = (e.isBoss ? 0 : CELL * 0.6);
-                if (push) { e.x += dx / d * push; e.y += dy / d * push; }
-                e.stunTimer = Math.max(e.stunTimer || 0, e.isBoss ? 0.4 : 1.0);
+                if (d > R) continue;
+                e.stunTimer = Math.max(e.stunTimer || 0, e.isBoss ? 0.6 : 1.2);
+                e.slowFactor = Math.min(e.slowFactor || 1, 0.7);
+                e.slowTimer = Math.max(e.slowTimer || 0, 2.0);
               }
-              if (gg.addEffect) gg.addEffect('explosion', tx, ty, CELL * 1.8);
+              if (gg.addEffect) gg.addEffect('groundwave', tx, ty, CELL * 1.8);
             }
 
             // M2 熔核：加强刚生成的岩浆池
