@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>更新日志 · 地球保卫战</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 0%, #12201a 0%, #080b09 60%, #05070a 100%);
+    color: #dfe9dd;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    display: flex; justify-content: center;
+    padding: 48px 20px 60px;
+  }
+  .wrap { width: min(760px, 100%); }
+  .head { text-align: center; margin-bottom: 34px; }
+  .ver {
+    display: inline-block; padding: 4px 12px; border-radius: 20px;
+    font-size: 12px; letter-spacing: 2px; color: #ffd84d;
+    background: rgba(255,212,59,.10); border: 1px solid rgba(255,212,59,.30);
+  }
+  h1 { font-size: 30px; letter-spacing: 6px; margin: 16px 0 8px; color: #f2f8ee; }
+  .date { font-size: 12px; color: rgba(190,210,190,.5); letter-spacing: 2px; }
+
+  .card {
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .card h2 {
+    font-size: 15px; letter-spacing: 3px; color: #ffd84d;
+    margin-bottom: 12px; font-weight: bold;
+  }
+  .item { display: flex; gap: 10px; padding: 7px 0; border-bottom: 1px dashed rgba(255,255,255,.06); }
+  .item:last-child { border-bottom: none; }
+  .ico { width: 22px; text-align: center; font-size: 16px; flex: none; }
+  .txt { font-size: 13.5px; line-height: 1.75; color: #c6d8c8; }
+  .txt b { color: #eafaf0; }
+  .note { font-size: 12px; color: #7d8f84; line-height: 1.9; }
+  .math {
+    margin-top: 10px; padding: 10px 12px; border-radius: 9px;
+    background: rgba(255,212,59,.06); border: 1px solid rgba(255,212,59,.16);
+    font-size: 12.5px; color: #cfe3cf; line-height: 1.9;
+  }
+  .math b { color: #ffd84d; }
+
+  .back {
+    display: block; width: 220px; margin: 30px auto 0;
+    text-align: center; padding: 12px 0; border-radius: 10px;
+    background: linear-gradient(135deg, #57b45f, #2f7a38);
+    color: #fff; text-decoration: none; font-size: 14px; letter-spacing: 3px;
+    border: 1px solid rgba(120,255,140,.35);
+    transition: transform .15s;
+  }
+  .back:hover { transform: translateY(-2px); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <div class="ver">VERSION 2.2</div>
+    <h1>更 新 日 志</h1>
+    <div class="date">2026 · 11 · 27</div>
+  </div>
+
+  <div class="card">
+    <h2>新 增 系 统</h2>
+    <div class="item"><div class="ico">📖</div><div class="txt"><b>图鉴</b>——防御塔、怪物、英雄三分页。塔按通关进度解锁，怪物见过一次即收录，英雄初始全解锁。</div></div>
+    <div class="item"><div class="ico">⭐</div><div class="txt"><b>星之祭坛</b>——共 <b>39 颗星</b>，强化四条线：防御塔（6 级）、英雄（5 级）、援兵（4 级）、陨石（3 级）。点错可「重置强化」，星星全额返还。</div></div>
+    <div class="item"><div class="ico">🎚️</div><div class="txt"><b>难度选择</b>——简单 / 正常 / 困难。简单：怪物血量 ×0.75、伤害 ×0.8；困难：血量 ×1.25、伤害 ×1.2，其余不变。</div></div>
+    <div class="item"><div class="ico">🏅</div><div class="txt"><b>成就</b>——共 <b>30 个</b>。五只 BOSS 各有一个专属成就，另有战斗、防守、收集类；其中 <b>6 个成就各奖励 0.5 ⭐</b>。</div></div>
+    <div class="item"><div class="ico">💡</div><div class="txt"><b>战略提示</b>——共 28 条，每次一条，可左右翻页。</div></div>
+  </div>
+
+  <div class="card">
+    <h2>调 整</h2>
+    <div class="item"><div class="ico">🚚</div><div class="txt"><b>运输车</b>与<b>全视之眼</b>不再是 BOSS 级单位，但仍然<b>免疫秒杀</b>——它们是特殊的精英与小 BOSS。</div></div>
+    <div class="item"><div class="ico">👹</div><div class="txt">只保留五只真正的 BOSS：歪贺人、歪树人、空军将领、走狗湛、歪星人。</div></div>
+    <div class="item"><div class="ico">🚩</div><div class="txt">关卡旗子会按你通关时的<b>最高难度</b>变色：<b style="color:#5be08a">绿=简单</b>、<b style="color:#f3c33f">金=正常</b>、<b style="color:#ff7b6b">红=困难</b>。</div></div>
+  </div>
+
+  <div class="card">
+    <h2>星 星 怎 么 来</h2>
+    <div class="note">13 关 × 每关最多 3 星（按剩余生命结算），全三星共 36 颗；再加上 6 个成就奖励的 0.5 星。</div>
+    <div class="math">
+      前 12 关全三星　<b>36 ⭐</b><br>
+      6 个成就奖励　　<b>+3 ⭐</b><br>
+      ─────────────<br>
+      进最终关前　　　<b>39 ⭐</b> ＝ 刚好点满全部强化
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>说 明</h2>
+    <div class="note">
+      · 旧存档自动兼容：新增星级、强化、难度、成就、已遇怪物、旗子难度等记录。<br>
+      · 「重置进度」会同时清空星级、强化、成就与遭遇记录。
+    </div>
+  </div>
+
+  <a class="back" href="index.html">返 回 地 图</a>
+
+</div>
+</body>
+</html>

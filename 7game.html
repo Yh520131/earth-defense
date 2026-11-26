@@ -517,7 +517,7 @@ const ENEMY_CFG = {
   engineerUfo: { name: '飞碟工程师', emoji: '🛠️', maxHp: 740, speed: 0.8 * CELL, damage: [27, 36], bounty: 40, lifeCost: 1, physDef: 0.40, magDef: 0, expReward: 50, isFlying: true, isBoss: false, isBig: false, auraRadius: CELL * 3.5, auraHeal: 40, desc: '飞行。以自身为圆心3.5格内的机械部队（魔抗者/飞碟/火箭奇兵/重型飞船/运输车）每秒回血40点' },
   diamondGolem: { name: '变异钻石人', emoji: '💎', maxHp: 2000, speed: 1.2 * CELL, damage: [60, 80], bounty: 108, lifeCost: 3, physDef: 0, magDef: 0, expReward: 160, isFlying: false, isBoss: false, isBig: true, aoeRadius: CELL * 1.2, uppercutImmune: true, desc: '钻石之躯限伤：血量≥800时每次受伤最多50点，<800时最多20点（含真实伤害）；范围攻击，免疫上勾拳秒杀' },
   sheep: { name: '小羊', emoji: '🐏', maxHp: 100, speed: 1.0 * CELL, damage: [0, 0], bounty: 0, lifeCost: 1, physDef: 0, magDef: 0, expReward: 0, isFlying: false, isBoss: false, isBig: false, unblockable: true, desc: '被「咩！」变形的敌人：机制全失、无法被士兵/英雄拦截，但跑进基地仍扣血（血量/移速继承原敌人）' },
-  truck: { name: '运输车', emoji: '🚚', sizePx: 40, maxHp: 1500, speed: 0.5 * CELL, damage: [0, 0], bounty: 84, lifeCost: 3, physDef: 0.70, magDef: 0, expReward: 240, isFlying: false, isBoss: true, isBig: false, cargoRascal: 10, cargoElite: 5, deployInterval: 5, desc: '免疫70%物理伤害，免控（免疫传送/恐惧/击退/减速/击晕）。士兵/英雄无法拦截；每5秒卸下2杂兵+1精英杂兵，死亡时爆出所有未卸货物' }
+  truck: { name: '运输车', emoji: '🚚', sizePx: 40, maxHp: 1500, speed: 0.5 * CELL, damage: [0, 0], bounty: 84, lifeCost: 3, physDef: 0.70, magDef: 0, expReward: 240, isFlying: false, isBoss: false, uppercutImmune: true, ctrlImmune: true, isBig: false, cargoRascal: 10, cargoElite: 5, deployInterval: 5, desc: '免疫70%物理伤害，免控（免疫传送/恐惧/击退/减速/击晕）。士兵/英雄无法拦截；每5秒卸下2杂兵+1精英杂兵，死亡时爆出所有未卸货物' }
 };
 
 // 怪物品级：普通/特殊/精英/大怪/Boss（决定图鉴标签）
@@ -673,7 +673,7 @@ class Enemy {
       return;
     }
     if (this.stunTimer > 0) { this.stunTimer -= dt; return; }
-    if (this.slowTimer > 0 && !this.cfg.isBoss) {
+    if (this.slowTimer > 0 && !this.cfg.isBoss && !this.cfg.ctrlImmune) {
       this.slowTimer -= dt;
       if (this.slowTimer <= 0) this.slowFactor = 1;
     }
@@ -707,7 +707,7 @@ class Enemy {
       else if (!this.skillUsed && this.skillTimer > 0) this.skillTimer -= dt;
     }
     // 万圣恐惧：沿路径后退（Boss免疫）
-    if (this.fearedTimer > 0 && !this.cfg.isBoss) {
+    if (this.fearedTimer > 0 && !this.cfg.isBoss && !this.cfg.ctrlImmune) {
       this.fearedTimer -= dt;
       if (this.blocker) { this.blocker.target = null; this.blocker = null; }
       this.blocked = false;

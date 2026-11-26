@@ -551,7 +551,7 @@ const ENEMY_CFG = {
   engineerUfo: { name: '飞碟工程师', emoji: '🛠️', maxHp: 740, speed: 0.8 * CELL, damage: [27, 36], bounty: 40, lifeCost: 1, physDef: 0.40, magDef: 0, expReward: 50, isFlying: true, isBoss: false, isBig: false, auraRadius: CELL * 3.5, auraHeal: 40, desc: '飞行。以自身为圆心3.5格内的机械部队（魔抗者/飞碟/火箭奇兵/重型飞船/运输车）每秒回血40点' },
   diamondGolem: { name: '变异钻石人', emoji: '💎', maxHp: 2000, speed: 1.2 * CELL, damage: [60, 80], bounty: 108, lifeCost: 3, physDef: 0, magDef: 0, expReward: 160, isFlying: false, isBoss: false, isBig: true, aoeRadius: CELL * 1.2, uppercutImmune: true, desc: '钻石之躯限伤：血量≥800时每次受伤最多50点，<800时最多20点（含真实伤害）；范围攻击，免疫上勾拳秒杀' },
   sheep: { name: '小羊', emoji: '🐏', maxHp: 100, speed: 1.0 * CELL, damage: [0, 0], bounty: 0, lifeCost: 1, physDef: 0, magDef: 0, expReward: 0, isFlying: false, isBoss: false, isBig: false, unblockable: true, desc: '被「咩！」变形的敌人：机制全失、无法被士兵/英雄拦截，但跑进基地仍扣血（血量/移速继承原敌人）' },
-  truck: { name: '运输车', emoji: '🚚', sizePx: 60, maxHp: 1500, speed: 0.5 * CELL, damage: [0, 0], bounty: 84, lifeCost: 3, physDef: 0.70, magDef: 0, expReward: 240, isFlying: false, isBoss: true, isBig: false, cargoRascal: 10, cargoElite: 5, deployInterval: 5, desc: '免疫70%物理伤害，免控（免疫传送/恐惧/击退/减速/击晕）。士兵/英雄无法拦截；每5秒卸下2歪星小兵+1小病毒，死亡时爆出所有未卸货物' },
+  truck: { name: '运输车', emoji: '🚚', sizePx: 60, maxHp: 1500, speed: 0.5 * CELL, damage: [0, 0], bounty: 84, lifeCost: 3, physDef: 0.70, magDef: 0, expReward: 240, isFlying: false, isBoss: false, uppercutImmune: true, ctrlImmune: true, isBig: false, cargoRascal: 10, cargoElite: 5, deployInterval: 5, desc: '免疫70%物理伤害，免控（免疫传送/恐惧/击退/减速/击晕）。士兵/英雄无法拦截；每5秒卸下2歪星小兵+1小病毒，死亡时爆出所有未卸货物' },
   // ==================== 第11关新怪 · 邪祟祭司与云神系 ====================
   priest: { name: '邪祟祭司', emoji: '🦹‍♂️', maxHp: 850, speed: 1.2 * CELL, damage: [25, 35], bounty: 42, lifeCost: 1, physDef: 0, magDef: 0.60, expReward: 56, isFlying: false, isBoss: false, isBig: false, desc: '免疫60%法术伤害。靠近神秘祭坛🛕会停下祷告4秒，成功召唤一只云神者☁️（一生仅一次），随后继续前进；血量降至350以下会原地变身云神者（3.5秒，期间不能移动），变身成功血量恢复' },
   cloudGod: { name: '云神者', emoji: '☁️', maxHp: 1000, speed: 0.8 * CELL, damage: [40, 56], bounty: 0, lifeCost: 1, physDef: 0, magDef: 0, expReward: 96, isFlying: false, isBoss: false, isBig: false, desc: '祭司召唤/变身而来的云端精英。不提供赏金（召唤惩罚）；每隔7秒召唤一朵天气云（🌥️→🌧️→🌨️轮换）' },
@@ -561,8 +561,8 @@ const ENEMY_CFG = {
   jester: { name: '歪星弄臣', emoji: '🤡', maxHp: 750, speed: 1.0 * CELL, damage: [15, 23], bounty: 42, lifeCost: 1, physDef: 0, magDef: 0, expReward: 42, isFlying: false, isBoss: false, isBig: false, desc: '手提惊喜礼盒🎁：登场8~11秒后爆炸，对周围1.5格内士兵/英雄/骑士/守卫造成100真实伤害，自身同归于尽，并爆出一只随机大怪（大怪不提供赏金但有经验）。移速1格/秒+必炸机制使其永远走不到基地' },
   bug: { name: '邪虫', emoji: '🪳', maxHp: 230, speed: 1.8 * CELL, damage: [10, 20], bounty: 16, lifeCost: 1, physDef: 0, magDef: 0.50, expReward: 10, isFlying: false, isBoss: false, isBig: false, desc: '免疫50%法术伤害。恶魔😈的真正来源！靠近士兵/英雄1.2格内会直接寄生：每0.1秒造成10点真实伤害直到目标死亡，寄生成功后邪虫死亡；被寄生的士兵死亡时在原地孵化一只恶魔，英雄被寄生吸干则自然死亡' },
   // ==================== 第11关小BOSS · 全视之眼（两条命） ====================
-  eyeBoss: { name: '全视之眼', emoji: '👁️‍🗨️', maxHp: 4000, speed: 0.6 * CELL, damage: [100, 120], bounty: 150, lifeCost: 6, physDef: 0, magDef: 0.75, expReward: 360, isFlying: false, isBoss: true, isBig: true, uppercutImmune: true, gazeInterval: 10, gazeDebuff: 0.25, desc: '神殿小BOSS，两条命。免疫75%法术伤害；每10秒凝视全场（引导4秒，期间不能移动），成功后随机削弱5座防御塔+全部士兵与英雄：伤害-25%、攻速-25%，持续5秒。第一条命打完后化身为👁️残体（2000血，数值全面衰减）' },
-  eye: { name: '全视之眼·残', emoji: '👁️', maxHp: 2000, speed: 0.5 * CELL, damage: [55, 70], bounty: 0, lifeCost: 6, physDef: 0, magDef: 0.50, expReward: 0, isFlying: false, isBoss: true, isBig: true, uppercutImmune: true, gazeInterval: 14, gazeDebuff: 0.15, desc: '全视之眼的第二形态：血量2000，伤害55-70、魔免降至50%、移速0.5格/秒、凝视周期延长至14秒且削弱效果降至15%。不再提供赏金与经验（已在第一形态结算）' },
+  eyeBoss: { name: '全视之眼', emoji: '👁️‍🗨️', maxHp: 4000, speed: 0.6 * CELL, damage: [100, 120], bounty: 150, lifeCost: 6, physDef: 0, magDef: 0.75, expReward: 360, isFlying: false, isBoss: false, uppercutImmune: true, ctrlImmune: true, isBig: true, uppercutImmune: true, gazeInterval: 10, gazeDebuff: 0.25, desc: '神殿小BOSS，两条命。免疫75%法术伤害；每10秒凝视全场（引导4秒，期间不能移动），成功后随机削弱5座防御塔+全部士兵与英雄：伤害-25%、攻速-25%，持续5秒。第一条命打完后化身为👁️残体（2000血，数值全面衰减）' },
+  eye: { name: '全视之眼·残', emoji: '👁️', maxHp: 2000, speed: 0.5 * CELL, damage: [55, 70], bounty: 0, lifeCost: 6, physDef: 0, magDef: 0.50, expReward: 0, isFlying: false, isBoss: false, uppercutImmune: true, ctrlImmune: true, isBig: true, uppercutImmune: true, gazeInterval: 14, gazeDebuff: 0.15, desc: '全视之眼的第二形态：血量2000，伤害55-70、魔免降至50%、移速0.5格/秒、凝视周期延长至14秒且削弱效果降至15%。不再提供赏金与经验（已在第一形态结算）' },
   // ==================== 第11关最终BOSS · 走狗湛 ====================
   dogBoss: { name: '走狗湛', emoji: '🐶', maxHp: 12000, speed: 0.9 * CELL, damage: [9999, 9999], bounty: 600, lifeCost: 99, physDef: 0, magDef: 0, expReward: 800, isFlying: false, isBoss: true, isBig: true, uppercutImmune: true, aoeRadius: CELL * 1.2, howlInterval: 5, howlDuration: 5, buffInterval: 15, buffMax: 5, desc: '歪星神殿大祭司，歪星人最忠诚的走狗。伤害∞：吞噬1.2格内所有单位（含英雄，瞬杀）；进家直接战败！每隔5秒对天嚎叫5秒（停止前进），每次嚎叫对全场士兵与英雄造成50~60真实伤害；每隔15秒自我强化：恢复1000血量、移速+0.1格/秒（最多5层）' }
 };
@@ -786,7 +786,7 @@ class Enemy {
     }
     if (this.hp <= 0) { this.die(); return; }
     // 停滞闹钟：全场敌人定身（防御塔照常攻击）
-    if (game.freezeTimer > 0 && !this.cfg.isBoss) {   // Boss尊严：不停滞
+    if (game.freezeTimer > 0 && !this.cfg.isBoss && !this.cfg.ctrlImmune) {   // Boss尊严：不停滞
       this.flashTimer = Math.max(0, this.flashTimer - dt);
       return;
     }
@@ -805,10 +805,10 @@ class Enemy {
       }
     }
     if (this.stunTimer > 0) {   // Boss尊严：走狗湛等isBoss免疫击晕/⛲冰冻
-      if (this.cfg.isBoss) { this.stunTimer = 0; }
+      if (this.cfg.isBoss || this.cfg.ctrlImmune) { this.stunTimer = 0; }
       else { this.stunTimer -= dt; return; }
     }
-    if (this.slowTimer > 0 && !this.cfg.isBoss) {
+    if (this.slowTimer > 0 && !this.cfg.isBoss && !this.cfg.ctrlImmune) {
       this.slowTimer -= dt;
       if (this.slowTimer <= 0) this.slowFactor = 1;
     }
@@ -837,7 +837,7 @@ class Enemy {
       else if (!this.skillUsed && this.skillTimer > 0) this.skillTimer -= dt;
     }
     // 万圣恐惧：沿路径后退（Boss免疫）
-    if (this.fearedTimer > 0 && !this.cfg.isBoss) {
+    if (this.fearedTimer > 0 && !this.cfg.isBoss && !this.cfg.ctrlImmune) {
       this.fearedTimer -= dt;
       if (this.blocker) { this.blocker.target = null; this.blocker = null; }
       this.blocked = false;

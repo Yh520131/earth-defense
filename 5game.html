@@ -657,7 +657,7 @@ class Enemy {
       return;
     }
     if (this.stunTimer > 0) { this.stunTimer -= dt; return; }
-    if (this.slowTimer > 0 && !this.cfg.isBoss) {
+    if (this.slowTimer > 0 && !this.cfg.isBoss && !this.cfg.ctrlImmune) {
       this.slowTimer -= dt;
       if (this.slowTimer <= 0) this.slowFactor = 1;
     }
@@ -671,7 +671,7 @@ class Enemy {
       this.charging = !!this.findNearestUnit(this.cfg.chargeRange || CELL * 1.5);
     }
     // 万圣恐惧：沿路径后退（Boss免疫）
-    if (this.fearedTimer > 0 && !this.cfg.isBoss) {
+    if (this.fearedTimer > 0 && !this.cfg.isBoss && !this.cfg.ctrlImmune) {
       this.fearedTimer -= dt;
       if (this.blocker) { this.blocker.target = null; this.blocker = null; }
       this.blocked = false;

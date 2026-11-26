@@ -414,6 +414,214 @@
     .zbtn { width: 38px; height: 38px; font-size: 16px; }
     #tips { font-size: 10px; letter-spacing: 1px; bottom: 14px; padding: 6px 12px; }
   }
+
+  /* ===== 📖 图鉴 ===== */
+  #codexBtn { margin-top: 8px; }
+  #codex {
+    position: fixed; inset: 0; z-index: 600;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(3, 6, 10, 0.82);
+    backdrop-filter: blur(4px);
+  }
+  #codex.show { display: flex; }
+  .cx-box {
+    width: min(1000px, 94vw); height: min(720px, 88vh);
+    display: flex; flex-direction: column;
+    background: linear-gradient(160deg, rgba(16,24,20,.99), rgba(8,12,10,.99));
+    border: 1px solid rgba(255,212,59,.28);
+    border-radius: 16px;
+    box-shadow: 0 30px 90px rgba(0,0,0,.8);
+    overflow: hidden;
+  }
+  .cx-head {
+    display: flex; align-items: center; gap: 3px;
+    padding: 14px 18px 0;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .cx-tab {
+    padding: 10px 18px 12px; cursor: pointer;
+    font-size: 14px; letter-spacing: 2px; color: rgba(200,220,200,.6);
+    border-bottom: 2px solid transparent; transition: all .15s;
+  }
+  .cx-tab:hover { color: #dff7e0; }
+  .cx-tab.active { color: #ffd84d; border-bottom-color: #ffd84d; }
+  .cx-tab .cnt { font-size: 11px; opacity: .7; margin-left: 4px; }
+  .cx-close {
+    margin-left: auto; cursor: pointer;
+    width: 30px; height: 30px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: #9fb3a8; border: 1px solid rgba(255,255,255,.12);
+  }
+  .cx-close:hover { background: rgba(255,255,255,.08); color: #fff; }
+  .cx-body {
+    flex: 1; overflow-y: auto; padding: 16px 18px 22px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(246px, 1fr));
+    gap: 12px; align-content: start; grid-auto-rows: max-content;
+  }
+  .cx-body::-webkit-scrollbar { width: 6px; }
+  .cx-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 3px; }
+  .cx-card {
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 12px; padding: 12px 12px 10px;
+    transition: all .15s; align-self: start;
+  }
+  .cx-card:hover { border-color: rgba(255,212,59,.35); background: rgba(255,255,255,.06); }
+  .cx-card.locked { opacity: .5; }
+  .cx-top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .cx-emoji { font-size: 26px; line-height: 1; }
+  .cx-name { font-size: 14px; font-weight: bold; color: #eafaf0; }
+  .cx-meta { font-size: 11px; color: rgba(255,214,120,.85); margin-bottom: 6px; }
+  .cx-line { font-size: 11.5px; color: #a8cdb8; line-height: 1.7; }
+  .cx-desc { font-size: 11px; color: #9db8a6; line-height: 1.65; margin-top: 6px; max-height: 66px; overflow: hidden; }
+  .cx-skills { margin-top: 6px; font-size: 11px; color: #c8e6c9; line-height: 1.6; }
+  .cx-skills b { color: #ffd84d; }
+  .cx-lock-hint { font-size: 11px; color: rgba(255,160,160,.8); }
+  .cx-tag { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 4px; margin-left: 4px;
+            background: rgba(255,120,120,.15); color: #ff9b9b; }
+  .cx-hero { grid-column: 1 / -1; display: flex; gap: 16px; align-items: flex-start; padding: 18px; }
+  .cx-hero .big { font-size: 64px; }
+  .cx-hero .info { flex: 1; }
+  .cx-hero h3 { font-size: 20px; color: #eafaf0; margin-bottom: 6px; }
+  .cx-hero p { font-size: 12px; color: #a8cdb8; line-height: 1.8; }
+
+  /* ===== ⭐ 强化 ===== */
+  #upgBtn { margin-top: 8px; }
+  #upg {
+    position: fixed; inset: 0; z-index: 610;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(3, 6, 10, 0.84);
+    backdrop-filter: blur(4px);
+  }
+  #upg.show { display: flex; }
+  .up-box {
+    width: min(1060px, 95vw); height: min(760px, 90vh);
+    display: flex; flex-direction: column;
+    background: linear-gradient(160deg, rgba(20,18,10,.99), rgba(10,9,5,.99));
+    border: 1px solid rgba(255,212,59,.32);
+    border-radius: 16px;
+    box-shadow: 0 30px 90px rgba(0,0,0,.85);
+    overflow: hidden;
+  }
+  .up-head {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 20px 14px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .up-title { font-size: 17px; letter-spacing: 3px; color: #ffd84d; font-weight: bold; }
+  .up-stars { font-size: 13px; color: #dfe9d8; }
+  .up-stars b { color: #ffd84d; font-size: 16px; }
+  .up-reset {
+    margin-left: auto; padding: 8px 14px; border-radius: 9px; cursor: pointer;
+    font-size: 12px; letter-spacing: 1px;
+    background: rgba(255,90,90,.10); border: 1px solid rgba(255,120,120,.35); color: #ffb3b3;
+  }
+  .up-reset:hover { background: rgba(255,80,80,.20); color: #fff; }
+  .up-close {
+    width: 30px; height: 30px; border-radius: 8px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: #9fb3a8; border: 1px solid rgba(255,255,255,.12);
+  }
+  .up-close:hover { background: rgba(255,255,255,.08); color: #fff; }
+  .up-body {
+    flex: 1; overflow-y: auto; padding: 16px 20px 24px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-content: start;
+  }
+  .up-col { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 12px; }
+  .up-col h4 { font-size: 14px; color: #ffe9a8; margin-bottom: 10px; letter-spacing: 1px; }
+  .up-node {
+    padding: 8px 10px; margin-bottom: 8px; border-radius: 9px; cursor: pointer;
+    border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.02);
+    transition: all .14s;
+  }
+  .up-node:hover { border-color: rgba(255,212,59,.4); }
+  .up-node .nm { font-size: 12px; color: #e6f2e6; }
+  .up-node .de { font-size: 10.5px; color: #9db8a6; margin-top: 3px; line-height: 1.5; }
+  .up-node .cost { float: right; font-size: 11px; color: #ffd84d; }
+  .up-node.done { border-color: rgba(120,255,150,.45); background: rgba(90,220,120,.12); }
+  .up-node.done .nm { color: #b8ffc8; }
+  .up-node.locked { opacity: .45; cursor: not-allowed; }
+  .up-node.next { border-color: rgba(255,212,59,.55); box-shadow: 0 0 0 1px rgba(255,212,59,.2) inset; }
+  .up-foot { padding: 0 20px 14px; font-size: 11px; color: #7d8f84; }
+
+  /* ===== 难度选择 ===== */
+  .diff-row { display: flex; align-items: center; gap: 5px; margin-bottom: 8px; }
+  .diff-lbl { font-size: 11px; color: rgba(200,220,200,.55); letter-spacing: 2px; }
+  .diff-btn {
+    flex: 1; text-align: center; padding: 5px 0; border-radius: 7px; cursor: pointer;
+    font-size: 11px; letter-spacing: 1px;
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12);
+    color: #b9c9bd; transition: all .15s;
+  }
+  .diff-btn:hover { background: rgba(255,255,255,.10); color: #fff; }
+  .diff-btn.on { background: rgba(255,212,59,.16); border-color: rgba(255,212,59,.55); color: #ffd84d; font-weight: bold; }
+  .diff-btn.on[data-d=hard] { background: rgba(255,90,90,.16); border-color: rgba(255,110,110,.55); color: #ff9b9b; }
+  .diff-btn.on[data-d=easy] { background: rgba(120,255,150,.14); border-color: rgba(120,255,150,.5); color: #9bffb5; }
+
+  /* ===== 🏅 成就 ===== */
+  #achBtn { margin-top: 8px; }
+  #ach {
+    position: fixed; inset: 0; z-index: 620;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(3, 6, 10, 0.85); backdrop-filter: blur(4px);
+  }
+  #ach.show { display: flex; }
+  .ac-box {
+    width: min(1040px, 95vw); height: min(740px, 90vh);
+    display: flex; flex-direction: column;
+    background: linear-gradient(160deg, rgba(20,18,10,.99), rgba(9,8,5,.99));
+    border: 1px solid rgba(255,212,59,.30); border-radius: 16px;
+    box-shadow: 0 30px 90px rgba(0,0,0,.85); overflow: hidden;
+  }
+  .ac-head { display: flex; align-items: center; gap: 14px; padding: 16px 20px 14px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .ac-title { font-size: 17px; letter-spacing: 3px; color: #ffd84d; font-weight: bold; }
+  .ac-count { font-size: 13px; color: #dfe9d8; }
+  .ac-count b { color: #ffd84d; font-size: 16px; }
+  .ac-close { margin-left: auto; width: 30px; height: 30px; border-radius: 8px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; color: #9fb3a8; border: 1px solid rgba(255,255,255,.12); }
+  .ac-close:hover { background: rgba(255,255,255,.08); color: #fff; }
+  .ac-body { flex: 1; overflow-y: auto; padding: 16px 20px 24px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 12px; align-content: start; }
+  .ac-card { display: flex; gap: 10px; padding: 12px; border-radius: 11px;
+    background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.09); }
+  .ac-card.got { background: rgba(120,220,140,.10); border-color: rgba(120,255,150,.38); }
+  .ac-ico { font-size: 24px; width: 30px; text-align: center; line-height: 1.2; }
+  .ac-card.lock .ac-ico { filter: grayscale(1); opacity: .45; }
+  .ac-info { flex: 1; }
+  .ac-nm { font-size: 13px; color: #eafaf0; font-weight: bold; }
+  .ac-card.got .ac-nm { color: #a8ffc0; }
+  .ac-card.lock .ac-nm { color: #7d8f84; }
+  .ac-cond { font-size: 10.5px; color: #8fa697; margin-top: 4px; line-height: 1.5; }
+
+  /* ===== 💡 战略提示 ===== */
+  #tipBtn { margin-top: 8px; }
+  #tipsPanel {
+    position: fixed; inset: 0; z-index: 630;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(3,6,10,.86); backdrop-filter: blur(5px);
+  }
+  #tipsPanel.show { display: flex; }
+  .tp-box {
+    width: min(720px, 92vw);
+    background: linear-gradient(160deg, rgba(18,22,16,.99), rgba(8,10,7,.99));
+    border: 1px solid rgba(255,212,59,.30); border-radius: 18px;
+    box-shadow: 0 30px 90px rgba(0,0,0,.85);
+    padding: 26px 28px 20px; text-align: center;
+  }
+  .tp-label { font-size: 12px; letter-spacing: 4px; color: rgba(255,212,59,.75); margin-bottom: 18px; }
+  .tp-ico { font-size: 46px; line-height: 1; margin-bottom: 14px; }
+  .tp-text { font-size: 17px; line-height: 1.9; color: #eafaf0; min-height: 96px; display: flex; align-items: center; justify-content: center; }
+  .tp-nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 18px; }
+  .tp-arrow {
+    width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.14);
+    color: #cfdccd; font-size: 18px; user-select: none;
+  }
+  .tp-arrow:hover { background: rgba(255,212,59,.16); color: #ffd84d; border-color: rgba(255,212,59,.5); }
+  .tp-idx { font-size: 12px; color: rgba(200,220,200,.6); letter-spacing: 2px; min-width: 70px; }
+  .tp-close { margin-top: 16px; font-size: 12px; color: #7d8f84; cursor: pointer; letter-spacing: 2px; }
+  .tp-close:hover { color: #dff; }
 </style>
 </head>
 <body>
@@ -431,8 +639,17 @@
 </div>
 
 <div id="demo">
-  <div class="lbl">战役进度</div>
+  <div class="diff-row">
+    <span class="diff-lbl">难度</span>
+    <div class="diff-btn" data-d="easy">简单</div>
+    <div class="diff-btn on" data-d="normal">正常</div>
+    <div class="diff-btn" data-d="hard">困难</div>
+  </div>
   <button class="mini-btn" id="btnReset">↺ 重置进度</button>
+  <button class="mini-btn" id="codexBtn">📖 图鉴</button>
+  <button class="mini-btn" id="upgBtn">⭐ 强化</button>
+  <button class="mini-btn" id="achBtn">🏅 成就</button>
+  <button class="mini-btn" id="tipBtn">💡 提示</button>
 </div>
 
 <div id="zoomers">
@@ -441,7 +658,7 @@
   <button class="zbtn" id="btnFit" title="全览">⤢</button>
 </div>
 
-<div id="tips">拖动浏览 · 滚轮 / 双指缩放 · 点击旗帜查看关卡</div>
+<div id="tips">拖动浏览 · 滚轮 / 双指缩放 · 点击旗帜查看关卡　｜　旗色：<b style="color:#5be08a">绿</b>=简单 <b style="color:#f3c33f">金</b>=正常 <b style="color:#ff7b6b">红</b>=困难</div>
 
 <div id="tip">
   <div class="t-name"><span class="no" id="tipNo">01</span><span id="tipName">孢子迷雾</span></div>
@@ -494,6 +711,59 @@
 <div id="frameWrap">
   <iframe id="levelFrame" src="about:blank" allow="fullscreen"></iframe>
   <div id="frameTip">关卡进行中 · 左侧「返回大地图」可随时撤离</div>
+</div>
+
+<div id="codex">
+  <div class="cx-box">
+    <div class="cx-head">
+      <div class="cx-tab active" data-tab="tower">防御塔 <span class="cnt" id="cxCntTower"></span></div>
+      <div class="cx-tab" data-tab="monster">怪物 <span class="cnt" id="cxCntMonster"></span></div>
+      <div class="cx-tab" data-tab="hero">英雄 <span class="cnt" id="cxCntHero"></span></div>
+      <div class="cx-close" id="codexClose">✕</div>
+    </div>
+    <div class="cx-body" id="cxBody"></div>
+  </div>
+</div>
+
+
+
+
+<div id="tipsPanel">
+  <div class="tp-box">
+    <div class="tp-label">战 略 提 示</div>
+    <div class="tp-ico" id="tpIco">💡</div>
+    <div class="tp-text" id="tpText"></div>
+    <div class="tp-nav">
+      <div class="tp-arrow" id="tpPrev">‹</div>
+      <div class="tp-idx" id="tpIdx">1 / 1</div>
+      <div class="tp-arrow" id="tpNext">›</div>
+    </div>
+    <div class="tp-close" id="tpClose">关闭</div>
+  </div>
+</div>
+
+<div id="ach">
+  <div class="ac-box">
+    <div class="ac-head">
+      <div class="ac-title">🏅 成 就</div>
+      <div class="ac-count">已解锁 <b id="acGot">0</b> / <span id="acAll">30</span></div>
+      <div class="ac-close" id="achClose">✕</div>
+    </div>
+    <div class="ac-body" id="achBody"></div>
+  </div>
+</div>
+
+<div id="upg">
+  <div class="up-box">
+    <div class="up-head">
+      <div class="up-title">⭐ 星 之 祭 坛</div>
+      <div class="up-stars">可用星星 <b id="upAvail">0</b> / <span id="upTotal">0</span></div>
+      <div class="up-reset" id="upReset">↺ 重置强化</div>
+      <div class="up-close" id="upClose">✕</div>
+    </div>
+    <div class="up-body" id="upBody"></div>
+    <div class="up-foot">星星来自关卡评价（每关最高 3 星）· 点一下立刻生效 · 重置会全额返还</div>
+  </div>
 </div>
 
 <script>
@@ -559,6 +829,1326 @@ const REGIONS = [
 // ==================================================================
 //  进度存档（与 bridge.js 共用同一个 key）
 // ==================================================================
+
+
+
+
+// ==================== 💡 战略提示 ====================
+const TIPS = [
+  { ico: '💥', t: '火炮和喷火器可以穿透 50% 的物理护甲，狠狠地轰炸敌人。' },
+  { ico: '🚀', t: '火炮不能主动攻击飞行敌人，但它的溅射能烧到空中的目标。' },
+  { ico: '🛡️', t: '升级兵营后，会有一批新的士兵代替他们精疲力尽的同志。' },
+  { ico: '👹', t: '所有大怪和 BOSS 都免疫秒杀技能，上勾拳对他们无效。' },
+  { ico: '🗺️', t: '地图上偶尔会出现特殊的机制，要时刻注意。' },
+  { ico: '🧟', t: '千万不要让僵尸感染您的士兵。' },
+  { ico: '⭐', t: '星星来自每关的评分，掉血越少星越多；星星点满强化能让全塔变强。' },
+  { ico: '🔱', t: '强化点错了不用慌——「重置强化」会全额返还星星。' },
+  { ico: '🎚️', t: '难度只改变怪物的血量与伤害，不影响星级奖励。' },
+  { ico: '🔮', t: '法师塔打高魔抗的敌人如同隔靴搔痒，这时候该换物理塔。' },
+  { ico: '🦅', t: '飞行单位无法被地面士兵拦截，防线要留一手对空。' },
+  { ico: '🥊', t: '英雄的上勾拳每 30 秒能直接秒掉一个非 BOSS 敌人。' },
+  { ico: '💀', t: '英雄阵亡后 20 秒复活，别让他一个人顶在最前面。' },
+  { ico: '🤺', t: '援兵落地就能拦人，是救火和堵口的最快手段。' },
+  { ico: '☄️', t: '陨石只有 0.5 秒延迟，看到怪挤在一起就立刻砸下去。' },
+  { ico: '🏰', t: '塔只能打到射程内，把塔放在拐角能覆盖更长的路。' },
+  { ico: '💰', t: '卖塔只返还 50% 的金币，建之前想清楚位置。' },
+  { ico: '🩸', t: '敌人走到终点会扣生命，生命归零就输了。' },
+  { ico: '🧪', t: '病毒和僵尸死亡时会自爆，别让士兵贴着它们站。' },
+  { ico: '👻', t: '隐身敌人无法被防御塔锁定，需要士兵或英雄去撞破伪装。' },
+  { ico: '🕷️', t: '母体蜘蛛会不停地召唤小蜘蛛，先点掉它，不然后患无穷。' },
+  { ico: '🌀', t: '会传送的敌人能绕过防线直接出现在后方，记得留塔看家。' },
+  { ico: '🐗', t: '胆小野猪遇到士兵会加速 2.5 倍冲过去，想拦住它得靠减速。' },
+  { ico: '🐺', t: '狼人血量越低跑得越快，别让它残血冲进基地。' },
+  { ico: '🖤', t: '歪星黑法师会把队友传送到更靠近基地的位置，优先拦截它。' },
+  { ico: '🎯', t: '打 BOSS 前先攒好技能冷却，别等它走到脸上才想起来。' },
+  { ico: '🧱', t: '眩晕中的敌人可以被上勾拳和暴击白白打一轮，控场很值钱。' },
+  { ico: '📖', t: '图鉴会记录你遇到的每一种敌人，看看它们的弱点再布防。' }
+];
+let tipIdx = 0;
+function tipShow(i) {
+  if (!TIPS.length) return;
+  tipIdx = ((i % TIPS.length) + TIPS.length) % TIPS.length;
+  const t = TIPS[tipIdx];
+  document.getElementById('tpIco').textContent = t.ico;
+  document.getElementById('tpText').textContent = t.t;
+  document.getElementById('tpIdx').textContent = (tipIdx + 1) + ' / ' + TIPS.length;
+}
+function tipOpen() {
+  document.getElementById('tipsPanel').classList.add('show');
+  tipShow(Math.floor(Math.random() * TIPS.length));
+}
+function tipClose() { document.getElementById('tipsPanel').classList.remove('show'); }
+
+// ==================== 🏅 成就 ====================
+const ACH = [
+  { k: 'b_wai',   ico: '🤓', nm: '歪贺人',       cond: '击败第 1 关 BOSS「歪贺人」' },
+  { k: 'b_tree',  ico: '🌲', nm: '歪树人',       cond: '击败第 5 关 BOSS「歪树人」' },
+  { k: 'b_air',   ico: '🐣', nm: '空军将领',     cond: '击败第 9 关 BOSS「歪费坤」' },
+  { k: 'b_dog',   ico: '🐶', nm: '走狗湛',       cond: '击败第 12 关 BOSS「走狗湛」' },
+  { k: 'b_alien', ico: '👽', nm: '歪星人',       cond: '击败最终 BOSS「歪星人」' },
+
+  { k: 'first_blood', ico: '🩸', nm: '第一滴血', cond: '击杀第一个敌人', star: 0.5 },
+  { k: 'first_clear', ico: '🏁', nm: '初战告捷', cond: '通关任意 1 关', star: 0.5 },
+  { k: 'first_upg',   ico: '🔱', nm: '星之祭坛', cond: '第一次使用星星强化' },
+  { k: 'first_reinf', ico: '🤺', nm: '初次召唤', cond: '第一次召唤援兵' },
+
+  { k: 'meteor6',  ico: '☄️', nm: '天罚',       cond: '一次陨石命中 6 个以上敌人', star: 0.5 },
+  { k: 'stun10',   ico: '💫', nm: '定身罗网',   cond: '累计击杀 10 个眩晕中的敌人' },
+  { k: 'hero6',    ico: '🥊', nm: '拳王',       cond: '一局内英雄升到 6 级' },
+  { k: 'uppercut3',ico: '💥', nm: '上勾拳处刑', cond: '上勾拳累计秒杀 3 个敌人' },
+  { k: 'reinf3',   ico: '🗡️', nm: '挡我者死',   cond: '援兵一次存在内击杀 3 个敌人' },
+  { k: 'kills100', ico: '💯', nm: '百人斩',     cond: '一局内击杀 100 个敌人' },
+  { k: 'crit50',   ico: '🎯', nm: '神射手',     cond: '一局内塔的暴击触发 50 次' },
+
+  { k: 'noflaw',   ico: '🛡️', nm: '铁壁',       cond: '通关且一滴血都没掉', star: 0.5 },
+  { k: 'clutch1',  ico: '💀', nm: '险胜',       cond: '通关时只剩 1 点生命' },
+  { k: 'few4',     ico: '🎯', nm: '极简主义',   cond: '用不超过 4 座塔通关任意一关' },
+  { k: 'fiveTowers', ico: '🎨', nm: '塔的艺术家', cond: '一局内同时建造 5 种不同的塔', star: 0.5 },
+  { k: 'hardAll',  ico: '🧱', nm: '硬骨头',     cond: '以困难难度通关全部 13 关' },
+
+  { k: 'clear5',   ico: '🌲', nm: '森林行者',   cond: '通关 5 关' },
+  { k: 'clear10',  ico: '🔥', nm: '势如破竹',   cond: '通关 10 关' },
+  { k: 'clear13',  ico: '🏆', nm: '全境平定',   cond: '通关全部 13 关' },
+  { k: 'star3',    ico: '⭐', nm: '三星初现',   cond: '任意一关拿到 3 星', star: 0.5 },
+  { k: 'star15',   ico: '✨', nm: '星光十五',   cond: '累计 15 颗星' },
+
+  { k: 'star30',   ico: '🌟', nm: '群星璀璨',   cond: '累计 30 颗星' },
+  { k: 'codexAll', ico: '📖', nm: '图鉴大师',   cond: '怪物图鉴全部点亮' },
+  { k: 'towerCodex', ico: '🏰', nm: '塔的百科', cond: '防御塔图鉴全部解锁' },
+  { k: 'towers8',  ico: '⚔️', nm: '满编',       cond: '通关时场上同时有 8 座塔' },
+];
+
+function achState() { if (!state.ach) state.ach = {}; return state.ach; }
+function achGot(k) { return !!achState()[k]; }
+
+// 从存档推导（无需关卡内统计的部分）
+function achDerive() {
+  const a = achState();
+  const st = state.stars || {};
+  const total = totalStars();
+  let changed = false;
+  const give = (k, ok) => { if (ok && !a[k]) { a[k] = 1; changed = true; } };
+
+  give('first_clear', (state.cleared || 0) >= 1);
+  give('clear5', (state.cleared || 0) >= 5);
+  give('clear10', (state.cleared || 0) >= 10);
+  give('clear13', (state.cleared || 0) >= 13);
+  give('star3', Object.keys(st).some(k => st[k] >= 3));
+  give('star15', total >= 15);
+  give('star30', total >= 30);
+  const u = state.upg || {};
+  give('first_upg', (u.tower || 0) + (u.hero || 0) + (u.reinf || 0) + (u.meteor || 0) > 0);
+  give('towerCodex', (state.cleared || 0) >= 7);
+  if (state.seen && CODEX && CODEX.enemies) {
+    const seenN = CODEX.enemies.filter(m => state.seen[m.key]).length;
+    give('codexAll', seenN >= CODEX.enemies.length);
+  }
+  if (state.hardCleared && state.hardCleared.length >= 13) give('hardAll', true);
+
+  if (changed) writeSave();
+  return changed;
+}
+
+function achRender() {
+  const body = document.getElementById('achBody');
+  if (!body) return;
+  achDerive();
+  const a = achState();
+  document.getElementById('acAll').textContent = ACH.length;
+  document.getElementById('acGot').textContent = ACH.filter(x => a[x.k]).length;
+  body.innerHTML = ACH.map(x => {
+    const got = !!a[x.k];
+    return '<div class="ac-card ' + (got ? 'got' : 'lock') + '">' +
+      '<div class="ac-ico">' + (got ? x.ico : '🔒') + '</div>' +
+      '<div class="ac-info"><div class="ac-nm">' + (got ? x.nm : '？？？') + '</div>' +
+      '<div class="ac-cond">' + x.cond + (x.star ? '　<b style="color:#ffd84d">+' + x.star + ' ⭐</b>' : '') + '</div></div></div>';
+  }).join('');
+}
+
+function achOpen() { document.getElementById('ach').classList.add('show'); achRender(); }
+function achClose() { document.getElementById('ach').classList.remove('show'); }
+
+// ==================== 🎚️ 难度 ====================
+const DIFF_NAME = { easy: '简单', normal: '正常', hard: '困难' };
+function diffNow() { return state.diff || 'normal'; }
+function diffApplyUI() {
+  const cur = diffNow();
+  document.querySelectorAll('.diff-btn').forEach(b => {
+    b.classList.toggle('on', b.dataset.d === cur);
+  });
+}
+function diffSet(d) {
+  if (!DIFF_NAME[d]) return;
+  state.diff = d;
+  writeSave();
+  diffApplyUI();
+  toast('🎚️ 难度：' + DIFF_NAME[d] + (d === 'normal' ? '' : '（怪物血/伤 ' + (d === 'easy' ? '75% / 80%' : '125% / 120%') + '）'));
+}
+
+// ==================== ⭐ 强化系统 ====================
+const UPG = {
+  tower: { name: '🏰 防御塔', costs: [1,2,2,3,3,4], tiers: [
+    '全塔伤害 +8%',
+    '全塔射程 +0.3 格',
+    '全塔攻击间隔 -8%',
+    '全塔伤害再 +8%（共 +16%）',
+    '全塔建造/升级费用 -10%',
+    '全塔 12% 概率暴击（伤害 ×1.8）'
+  ]},
+  hero: { name: '🦸 英雄', costs: [1,1,2,2,3], tiers: [
+    '生命 +15%',
+    '连拳伤害 +10%',
+    '移速 +15%，复活 20→15 秒',
+    '上勾拳冷却 -25%',
+    '击杀狂暴 5→8 秒，狂暴中伤害 +20%'
+  ]},
+  reinf: { name: '🤺 援兵', costs: [1,1,2,3], tiers: [
+    '生命 +20%',
+    '攻击 +15%',
+    '存活 8→10 秒（冷却 10 秒，不会叠）',
+    '护甲 25%→40%'
+  ]},
+  meteor: { name: '☄️ 陨石', costs: [1,2,5], tiers: [
+    '震波：1.8 格内击退 0.6 格 + 眩晕 1 秒',
+    '熔核：持续 6 秒，每 0.5 秒 12 伤；受击退/减速 +50%',
+    '连锁坠落：0.8 秒后第二颗（70% 伤害）；双中爆燃 120 真伤'
+  ]}
+};
+const UPG_KEYS = ['tower', 'hero', 'reinf', 'meteor'];
+
+function upgState() {
+  if (!state.upg) state.upg = { tower: 0, hero: 0, reinf: 0, meteor: 0 };
+  UPG_KEYS.forEach(k => { if (typeof state.upg[k] !== 'number') state.upg[k] = 0; });
+  return state.upg;
+}
+function upgSpent() {
+  const u = upgState();
+  let n = 0;
+  UPG_KEYS.forEach(k => { for (let i = 0; i < u[k]; i++) n += UPG[k].costs[i]; });
+  return n;
+}
+function upgTotalStars() { return totalStars(); }
+function upgAvail() { return Math.max(0, upgTotalStars() - upgSpent()); }
+
+function upgRender() {
+  const body = document.getElementById('upBody');
+  if (!body) return;
+  const u = upgState();
+  document.getElementById('upAvail').textContent = upgAvail();
+  document.getElementById('upTotal').textContent = upgTotalStars();
+  let html = '';
+  UPG_KEYS.forEach(k => {
+    const node = UPG[k], lv = u[k];
+    html += '<div class="up-col"><h4>' + node.name + '　' + lv + '/' + node.tiers.length + '</h4>';
+    node.tiers.forEach((desc, i) => {
+      const done = i < lv;
+      const isNext = i === lv;
+      const cost = node.costs[i];
+      const canBuy = isNext && upgAvail() >= cost;
+      const cls = done ? 'done' : (isNext ? (canBuy ? 'next' : 'locked') : 'locked');
+      html += '<div class="up-node ' + cls + '" data-k="' + k + '" data-i="' + i + '">' +
+        '<span class="nm">' + (done ? '✔ ' : '') + 'Lv.' + (i + 1) +
+        '<span class="cost">' + (done ? '' : cost + ' ⭐') + '</span></span>' +
+        '<div class="de">' + desc + '</div></div>';
+    });
+    html += '</div>';
+  });
+  body.innerHTML = html;
+
+  body.querySelectorAll('.up-node').forEach(el => {
+    el.addEventListener('click', () => upgBuy(el.dataset.k, parseInt(el.dataset.i, 10)));
+  });
+}
+
+function upgBuy(k, idx) {
+  const u = upgState();
+  const node = UPG[k];
+  if (idx !== u[k]) return;                 // 只能按顺序点
+  if (idx >= node.tiers.length) return;
+  const cost = node.costs[idx];
+  if (upgAvail() < cost) { alert('星星不够，还差 ' + (cost - upgAvail()) + ' 颗'); return; }
+  u[k]++;
+  writeSave();
+  upgRender();
+}
+
+function upgReset() {
+  const u = upgState();
+  const spent = upgSpent();
+  if (!spent) { alert('还没有点过任何强化'); return; }
+  if (!confirm('重置全部强化？将返还 ' + spent + ' 颗星星。')) return;
+  UPG_KEYS.forEach(k => { u[k] = 0; });
+  writeSave();
+  upgRender();
+}
+
+function upgOpen() { document.getElementById('upg').classList.add('show'); upgRender(); }
+function upgClose() { document.getElementById('upg').classList.remove('show'); }
+
+// ==================== 📖 图鉴 ====================
+const CODEX = {
+ "towers": [
+  {
+   "key": "archer",
+   "name": "弓箭塔",
+   "emoji": "🏹",
+   "cost": 90,
+   "damage": "[[6,9],[11,18],[20,30],[31,41]]",
+   "range": "[3, 3, 3, 4]",
+   "attackSpeed": "[0.8, 0.7, 0.55, 0.4]",
+   "skills": [
+    {
+     "name": "连发弩",
+     "desc": "每5次攻击后连发4/6/8箭",
+     "cost": 250
+    },
+    {
+     "name": "万箭齐发",
+     "desc": "5%概率造成150范围伤害",
+     "cost": 300
+    }
+   ],
+   "introLv": 0
+  },
+  {
+   "key": "barracks",
+   "name": "兵营",
+   "emoji": "🛡️",
+   "cost": 110,
+   "damage": null,
+   "range": "[2, 2, 3, 3]",
+   "attackSpeed": null,
+   "skills": [
+    {
+     "name": "酿制神酒",
+     "desc": "血量<40%回血30/50每秒",
+     "cost": 250
+    },
+    {
+     "name": "神圣护盾",
+     "desc": "30%/40%概率抵挡伤害",
+     "cost": 280
+    }
+   ],
+   "introLv": 0
+  },
+  {
+   "key": "mage",
+   "name": "法师塔",
+   "emoji": "💫",
+   "cost": 120,
+   "damage": "[[14,26],[30,43],[48,77],[108,150]]",
+   "range": "[2, 2.5, 3, 3.5]",
+   "attackSpeed": "[1.5, 1.5, 1.5, 1.5]",
+   "skills": [
+    {
+     "name": "奥术传送",
+     "desc": "传回2/4/6敌人前5格",
+     "cost": 270
+    },
+    {
+     "name": "魔爆射线",
+     "desc": "秒杀/大伤害+爆炸",
+     "cost": 320
+    }
+   ],
+   "introLv": 0
+  },
+  {
+   "key": "rocket",
+   "name": "火箭炮",
+   "emoji": "🚀",
+   "cost": 120,
+   "damage": "[[10,14],[32,45],[60,84],[93,120]]",
+   "range": "[2, 2, 3, 3]",
+   "attackSpeed": "[2.4, 2.4, 2.4, 2.4]",
+   "skills": [
+    {
+     "name": "废油",
+     "desc": "路径减速40%/50%/60%",
+     "cost": 210
+    },
+    {
+     "name": "集束炸弹",
+     "desc": "每5/4次附加炸弹",
+     "cost": 255
+    }
+   ],
+   "introLv": 0
+  },
+  {
+   "key": "flamethrower",
+   "name": "喷火器",
+   "emoji": "🔥",
+   "cost": 110,
+   "damage": "[[3,5],[7,9],[12,15],[17,20]]",
+   "range": "[1.5, 1.5, 1.5, 1.5]",
+   "attackSpeed": "[0.2, 0.2, 0.2, 0.2]",
+   "skills": [
+    {
+     "name": "燃起来了",
+     "desc": "点燃5/7秒，每秒20/30伤",
+     "cost": 250
+    },
+    {
+     "name": "火柱",
+     "desc": "每10秒6道火柱，10~18/20~28伤+击退",
+     "cost": 300
+    }
+   ],
+   "introLv": 1
+  },
+  {
+   "key": "pumpkin",
+   "name": "南瓜魔法塔",
+   "emoji": "🎃",
+   "cost": 120,
+   "damage": "[[11,18],[22,32],[36,45],[74,90]]",
+   "range": "[3, 3.2, 3.4, 3.5]",
+   "attackSpeed": "[1.2, 1.2, 1.2, 1.2]",
+   "skills": [
+    {
+     "name": "万圣恐惧",
+     "desc": "每隔12/10秒充能，下次命中的敌人恐惧后退2/3秒且无法被拦截",
+     "cost": 280
+    },
+    {
+     "name": "亡魂骑士",
+     "desc": "召唤亡魂骑士拦截敌人，死亡15秒后复活，每级+25%数值",
+     "cost": 260
+    }
+   ],
+   "introLv": 2
+  },
+  {
+   "key": "cannon",
+   "name": "加农炮",
+   "emoji": "💥",
+   "cost": 130,
+   "damage": "[[46,75],[89,108],[143,175],[201,235]]",
+   "range": "[1.5, 2, 3, 3.5]",
+   "attackSpeed": "[2.4, 2.4, 2.4, 2.4]",
+   "skills": [
+    {
+     "name": "穿甲弹",
+     "desc": "30%/40%概率无视物理护甲，并永久削减敌人10%/15%物防",
+     "cost": 260
+    },
+    {
+     "name": "重弹",
+     "desc": "每2次攻击后发射超强炮弹：2倍伤害并击晕2秒（Boss免疫）",
+     "cost": 300
+    }
+   ],
+   "introLv": 4
+  },
+  {
+   "key": "dualgun",
+   "name": "双枪真理塔",
+   "emoji": "🔫",
+   "cost": 120,
+   "damage": "[[4,6],[10,12],[14,18],[20,28]]",
+   "range": "[3, 3.6, 4.2, 4.8]",
+   "attackSpeed": "[1.0, 1.0, 1.0, 1.0]",
+   "skills": [
+    {
+     "name": "弹夹扩容",
+     "desc": "每轮子弹6→8/10发，射速不变",
+     "cost": 300
+    },
+    {
+     "name": "元素守卫",
+     "desc": "召唤🎭法伤+🎎物伤远程守卫，射程3格，死亡8秒复活，每级数值+50%",
+     "cost": 200
+    }
+   ],
+   "introLv": 5
+  },
+  {
+   "key": "elfhut",
+   "name": "精灵小屋",
+   "emoji": "🏠",
+   "cost": 120,
+   "damage": null,
+   "range": "[3, 3, 3, 3]",
+   "attackSpeed": null,
+   "skills": [
+    {
+     "name": "火箭箭矢",
+     "desc": "每攻击6/4次触发火矢，点燃地面1格，火焰持续3秒，伤害20/40",
+     "cost": 280
+    },
+    {
+     "name": "战术反击",
+     "desc": "近战20%/25%/30%闪避并反击15/30/45点伤害（远程攻击不触发）",
+     "cost": 270
+    }
+   ],
+   "introLv": 6
+  },
+  {
+   "key": "amethyst",
+   "name": "紫宝石之塔",
+   "emoji": "🔮",
+   "cost": 130,
+   "damage": "[[1,6],[5,11],[10,16],[15,21]]",
+   "range": "[2, 2.5, 3, 3.5]",
+   "attackSpeed": "[0.1, 0.1, 0.1, 0.1]",
+   "skills": [
+    {
+     "name": "有难共享",
+     "desc": "攻击波及主目标周围2/4/6名敌人，伤害为主目标的50%",
+     "cost": 320
+    },
+    {
+     "name": "咩！",
+     "desc": "每隔18/14秒将敌人变成小羊🐏（大怪/运输车免疫）：机制全失、无法拦截，但进家仍扣血",
+     "cost": 280
+    }
+   ],
+   "introLv": 7
+  }
+ ],
+ "enemies": [
+  {
+   "key": "boss_wai",
+   "name": "歪贺人",
+   "emoji": "🤓",
+   "hp": 3500,
+   "bounty": 500,
+   "lifeCost": 999,
+   "flying": false,
+   "boss": true,
+   "desc": "",
+   "introLv": 0
+  },
+  {
+   "key": "armored",
+   "name": "装甲兽",
+   "emoji": "👺",
+   "hp": 550,
+   "bounty": 43,
+   "lifeCost": 1,
+   "flying": false,
+   "boss": false,
+   "desc": "",
+   "introLv": 0
+  },
+  {
+   "key": "elite",
+   "name": "精英杂兵",
+   "emoji": "👼",
+   "hp": 320,
+   "bounty": 19,
+   "lifeCost": 1,
+   "flying": false,
+   "boss": false,
+   "desc": "",
+   "introLv": 0
+  },
+  {
+   "key": "grunt",
+   "name": "杂兵",
+   "emoji": "👶",
+   "hp": 180,
+   "bounty": 12,
+   "lifeCost": 1,
+   "flying": false,
+   "boss": false,
+   "desc": "",
+   "introLv": 0
+  },
+  {
+   "key": "spider",
+   "name": "母体蜘蛛",
+   "emoji": "🕷️",
+   "hp": 1400,
+   "bounty": 96,
+   "lifeCost": 3,
+   "flying": false,
+   "boss": false,
+   "desc": "每10秒召唤5只小蜘蛛，攻击中毒30/秒×5秒",
+   "introLv": 1
+  },
+  {
+   "key": "werewolf",
+   "name": "狼人",
+   "emoji": "🐺",
+   "hp": 750,
+   "bounty": 36,
+   "lifeCost": 2,
+   "flying": false,
+   "boss": false,
+   "desc": "血量越低速度越快，10%血时达2格/s",
+   "introLv": 1
+  },
+  {
+   "key": "bat",
+   "name": "变异蝙蝠",
+   "emoji": "🦇",
+   "hp": 350,
+   "bounty": 36,
+   "lifeCost": 1,
+   "flying": true,
+   "boss": false,
+   "desc": "飞行单位，地面士兵无法拦截，主动空袭地面目标",
+   "introLv": 1
+  },
+  {
+   "key": "boar",
+   "name": "胆小野猪",
+   "emoji": "🐗",
+   "hp": 300,
+   "bounty": 22,
+   "lifeCost": 1,
+   "flying": false,
+   "boss": false,
+   "desc": "遇士兵/英雄加速2.5倍越过",
+   "introLv": 1
+  },
+  {
+   "key": "spiderling",
+   "name": "小蜘蛛",
+   "emoji": "🕷️",
+   "hp": 150,
+   "bounty": 6,
+   "lifeCost": 1,
+   "flying": false,
+   "boss": false,
+   "desc": "攻击中毒10/秒×5秒",
+   "introLv": 1
+  },
+  {
+   "key": "giantSkeleton",
+   "name": "痊愈巨型骷髅",
+   "emoji": "💀",
+   "hp": 2500,
+   "bounty": 120,
+   "lifeCost": 5,
+   "flying": false,
+   "boss": false,
+   "desc": "每秒回复18生命，低于20%后每秒回30，范围攻击，免疫上勾拳秒杀",
+   "introLv": 2
+  },
+  {
+   "key": "armoredGiant",
+   "name": "重甲巨人",
+   "emoji": "👹",
+   "hp": 2300,
+   "bounty": 120,
+   "lifeCost": 5,
+   "flying": false,
+   "boss": false,
+   "desc": "血量越低移速越慢，护甲60%→80%，范围攻击，免疫上勾拳秒杀",
+   "introLv": 2
+  },
+  {
+   "key": "skeleton",
+   "name": "骷髅",
+   "emoji": "☠️",
+   "hp": 800,
+   "bounty": 48,
+   "lifeCost": 2,
+   "flying": false,
+   "boss": false,
+   "desc": "每秒回复10生命，血量低于20%后每秒回20，可被魔爆射线秒杀",
+   "introLv": 2
+  },
+  {
+   "key": "zombie",
+   "name": "僵尸",
+   "emoji": "🧟‍♂️",
+   "hp": 400,
+   "bounty": 24,
+   "lifeCost": 1,
+   "flying": false,
+   "boss": false,
+   "desc": "击杀士兵后将其感染成新僵尸",
+   "introLv": 2
+  },
+  {
+   "key": "wraith",
+   "name": "恶魂",
+   "emoji": "👻",
+   "hp": 200,
+   "bounty": 24,
+   "lifeCost": 1,
+   "flying": false,
+   "boss": false,
+   "desc": "免疫物理伤害，40%概率击晕士兵和英雄5秒，眩晕期间无法拦截",
+   "introLv": 2
+  },
+  {
+   "key": "demonBoss",
+   "name": "狂暴恶魔首领",
+   "emoji": "👿",
+   "hp": 2000,
+   "bounty": 120,
+   "lifeCost": 5,
+   "flying": false,
+   "boss": false,
+   "desc": "恶魔死亡时同样触发成长（翻倍：上限+100至3000、回血100、速度+0.3至2.9格/秒），范围攻击，免疫上勾拳秒杀",
+   "introLv": 3
+  },
+  {
+   "key": "darkMage",
+   "name": "歪星黑法师",
+   "emoji": "🧙‍♀️",
+   "hp": 970,
+   "bounty": 96,
+   "lifeCost": 2,
+   "flying": false,
+   "boss": false,
+   "desc": "免疫90%法术伤害。赶路时4格内有士兵/援兵/英雄则停下远程施法(20~40魔伤)，被贴身缠上则照常反击；每7秒施法2秒传送3只队友向基地方向前进4格（距终点≤6格不传送），无合格队友且自己距终点>6格时传送自己",
+   "introLv": 3
+  },
+  {
+   "key": "demon",
+   "name": "恶魔",
+   "emoji": "😈",
+   "hp": 350,
+   "bounty": 24,
+   "lifeCost": 1,
+   "flying": false,
+   "boss": false,
+   "desc": "任何恶魔死亡时，1格内所有恶魔系成长：上限+50(至800)、回血50、速度+0.2格/秒(至2格/秒)",
+   "introLv": 3
+  },
+  {
+   "key": "treeBoss",
+   "name": "歪树人",
+   "emoji": "🌲",
+   "hp": 9000,
+   "bounty": 0,
+   "lifeCost": 99,
+   "flying": false,
+   "boss": true,
+   "desc": "活体要塞级Boss：进家即败。未下场时不可被攻击，持续场景骚扰（树根捆绑/树泥炸弹）；下场后沿2号口路线直取基地",
+   "introLv": 4
+  },
+  {
+   "key": "virus",
+   "name": "病毒",
+   "emoji": "🦠",
+   "hp": 1400,
+   "bounty": 72,
+   "lifeCost": 3,
+   "flying": false,
+   "boss": false,
+   "desc": "免疫80%物理伤害。被消灭后分裂出3只小病毒，死亡自爆对周围1格的士兵/援兵/骑士/英雄造成120点真实伤害",
+   "introLv": 4
+  },
+  {
+   "key": "miniVirus",
+   "name": "小病毒",
+   "emoji": "🦠",
+   "hp": 400,
+   "bounty": 36,
+   "lifeCost": 1,
+   "flying": false,
+   "boss": false,
+   "desc": "免疫50%物理伤害。死亡自爆对周围1格的士兵/援兵/骑士/英雄造成30点真实伤害",
+   "introLv": 4
+  },
+  {
+   "key": "mech",
+   "name": "魔抗者",
+   "emoji": "🤖",
+   "hp": 2400,
+   "bounty": 120,
+   "lifeCost": 5,
+   "flying": false,
+   "boss": false,
+   "desc": "免疫60%法伤。为周围1格怪物+20%法抗（脱离失效，单个怪物最多叠一次），范围攻击，免疫上勾拳秒杀",
+   "introLv": 5
+  },
+  {
+   "key": "bear",
+   "name": "战熊",
+   "emoji": "🐻",
+   "hp": 1200,
+   "bounty": 82,
+   "lifeCost": 3,
+   "flying": false,
+   "boss": false,
+   "desc": "前方1.5格有士兵/英雄时冲锋（速度×2），冲锋攻击1.5倍伤害",
+   "introLv": 5
+  },
+  {
+   "key": "scholar",
+   "name": "博学者",
+   "emoji": "🥸",
+   "hp": 1000,
+   "bounty": 91,
+   "lifeCost": 2,
+   "flying": false,
+   "boss": false,
+   "desc": "远程攻击3格。每10秒吟唱1秒：范围内防御塔/士兵/英雄攻速延迟+30%、伤害-20%，持续5秒",
+   "introLv": 5
+  },
+  {
+   "key": "boxer",
+   "name": "特异拳击手",
+   "emoji": "🥊",
+   "hp": 690,
+   "bounty": 25,
+   "lifeCost": 1,
+   "flying": false,
+   "boss": false,
+   "desc": "攻击间隔极短（0.2秒一拳），物理护甲30%",
+   "introLv": 5
+  },
+  {
+   "key": "stealth",
+   "name": "隐蔽者",
+   "emoji": "😶‍🌫️",
+   "hp": 500,
+   "bounty": 30,
+   "lifeCost": 1,
+   "flying": false,
+   "boss": false,
+   "desc": "伪装成我方阵营，防御塔不会攻击它；被士兵/英雄拦截时识破伪装",
+   "introLv": 5
+  },
+  {
+   "key": "thrower",
+   "name": "掷球者",
+   "emoji": "🏏",
+   "hp": 450,
+   "bounty": 21,
+   "lifeCost": 1,
+   "flying": false,
+   "boss": false,
+   "desc": "远程攻击4格。士兵/英雄试图近身时被球击退3格并造成伤害",
+   "introLv": 5
+  },
+  {
+   "key": "eliteRascal",
+   "name": "精英杂兵",
+   "emoji": "👼",
+   "hp": 320,
+   "bounty": 19,
+   "lifeCost": 1,
+   "flying": false,
+   "boss": false,
+   "desc": "叛乱人类阵营精英小怪，无特殊机制",
+   "introLv": 5
+  },
+  {
+   "key": "ufo",
+   "name": "飞碟",
+   "emoji": "🛸",
+   "hp": 260,
+   "bounty": 20,
+   "lifeCost": 1,
+   "flying": true,
+   "boss": false,
+   "desc": "歪星人飞行侦察单位。无法被拦截，对地塔锁定不了它；箭塔/法师塔/南瓜塔/双枪塔/火箭溅射/陨石/援军远程可攻击",
+   "introLv": 5
+  },
+  {
+   "key": "rascal",
+   "name": "杂兵",
+   "emoji": "👶",
+   "hp": 180,
+   "bounty": 12,
+   "lifeCost": 1,
+   "flying": false,
+   "boss": false,
+   "desc": "叛乱人类阵营最基础的小怪，无特殊机制",
+   "introLv": 5
+  },
+  {
+   "key": "executioner",
+   "name": "行刑者",
+   "emoji": "🔪",
+   "hp": 3000,
+   "bounty": 120,
+   "lifeCost": 5,
+   "flying": false,
+   "boss": false,
+   "desc": "手持巨刃的处决者：秒杀士兵/精灵/骑士/守卫（一刃一个，英雄除外，对英雄造成90-100伤害），免疫上勾拳秒杀",
+   "introLv": 6
+  },
+  {
+   "key": "airship",
+   "name": "重型飞船",
+   "emoji": "🚁",
+   "hp": 2000,
+   "bounty": 90,
+   "lifeCost": 3,
+   "flying": true,
+   "boss": false,
+   "desc": "飞行。每隔5秒释放一个飞碟🛸，被消灭后爆出3个飞碟",
+   "introLv": 6
+  },
+  {
+   "key": "truck",
+   "name": "运输车",
+   "emoji": "🚚",
+   "hp": 1500,
+   "bounty": 84,
+   "lifeCost": 3,
+   "flying": false,
+   "boss": false,
+   "desc": "免疫70%物理伤害，免控（免疫传送/恐惧/击退/减速/击晕）。士兵/英雄无法拦截；每5秒卸下2杂兵+1精英杂兵，死亡时爆出所有未卸货物",
+   "introLv": 6
+  },
+  {
+   "key": "rocketTrooper",
+   "name": "火箭奇兵",
+   "emoji": "🛩️",
+   "hp": 600,
+   "bounty": 48,
+   "lifeCost": 1,
+   "flying": true,
+   "boss": false,
+   "desc": "飞行。进场冷却10秒技能，冷却完毕后一旦受击：移速增至2格/秒，持续3秒",
+   "introLv": 6
+  },
+  {
+   "key": "diamondGolem",
+   "name": "变异钻石人",
+   "emoji": "💎",
+   "hp": 2000,
+   "bounty": 108,
+   "lifeCost": 3,
+   "flying": false,
+   "boss": false,
+   "desc": "钻石之躯限伤：血量≥800时每次受伤最多50点，<800时最多20点（含真实伤害）；范围攻击，免疫上勾拳秒杀",
+   "introLv": 7
+  },
+  {
+   "key": "engineerUfo",
+   "name": "飞碟工程师",
+   "emoji": "🛠️",
+   "hp": 740,
+   "bounty": 40,
+   "lifeCost": 1,
+   "flying": true,
+   "boss": false,
+   "desc": "飞行。以自身为圆心3.5格内的机械部队（魔抗者/飞碟/火箭奇兵/重型飞船/运输车）每秒回血40点",
+   "introLv": 7
+  },
+  {
+   "key": "sheep",
+   "name": "小羊",
+   "emoji": "🐏",
+   "hp": 100,
+   "bounty": 0,
+   "lifeCost": 1,
+   "flying": false,
+   "boss": false,
+   "desc": "被「咩！」变形的敌人：机制全失、无法被士兵/英雄拦截，但跑进基地仍扣血（血量/移速继承原敌人）",
+   "introLv": 7
+  },
+  {
+   "key": "bossWaiFeikun",
+   "name": "空军将领歪费坤",
+   "emoji": "🐣",
+   "hp": 12600,
+   "bounty": 0,
+   "lifeCost": 20,
+   "flying": false,
+   "boss": true,
+   "desc": "三阶段BOSS：一阶段🐣(12600~8400) / 二阶段🐥(8399~4200) / 三阶段🐤(4199~0，飞天转空军)。技能：强光照射(18s/4格眩晕+防御塔失效)、空军援助(10s召唤)、空军补助(阶段2+，15s空投20%/30%减伤)。死亡后全场小怪陪葬，立即胜利",
+   "introLv": 8
+  },
+  {
+   "key": "thief",
+   "name": "盗窃者",
+   "emoji": "💸",
+   "hp": 800,
+   "bounty": 20,
+   "lifeCost": 0,
+   "flying": false,
+   "boss": false,
+   "desc": "特殊怪。登场8~10秒后盗窃60金币并提速至2格/秒折返出怪口（无法进家）；成功逃脱则坐实损失，击杀则全额追回（本体赏金20）",
+   "introLv": 8
+  },
+  {
+   "key": "lurker",
+   "name": "隐身怪",
+   "emoji": "👾",
+   "hp": 540,
+   "bounty": 36,
+   "lifeCost": 1,
+   "flying": false,
+   "boss": false,
+   "desc": "血量降至200以下后隐身4秒：防御塔无法锁定、士兵/英雄无法拦截，隐身期间受到的攻击全部闪避；距离基地仅剩5格时不会触发隐身",
+   "introLv": 9
+  },
+  {
+   "key": "octopus",
+   "name": "太空章鱼",
+   "emoji": "🐙",
+   "hp": 500,
+   "bounty": 39,
+   "lifeCost": 1,
+   "flying": false,
+   "boss": false,
+   "desc": "血量降至100以下后不再前进，迅速爬向最近的防御塔进行捆绑：双防提升至80%，被缠住的防御塔持续失效。捆绑姿态每秒流失10点生命，约10秒后自然死亡自动脱落，彻底消灭它会立即脱落",
+   "introLv": 9
+  },
+  {
+   "key": "magnet",
+   "name": "敢死磁铁者",
+   "emoji": "🧲",
+   "hp": 2800,
+   "bounty": 108,
+   "lifeCost": 5,
+   "flying": false,
+   "boss": false,
+   "desc": "免疫50%物理伤害。进入防御塔射程后，强制吸引该塔全部火力直至被消灭（士兵/英雄的攻击不受影响，喷火器小范围攻击除外）；自身攻击为范围伤害",
+   "introLv": 10
+  },
+  {
+   "key": "sunMan",
+   "name": "诡异太阳人",
+   "emoji": "🌞",
+   "hp": 1500,
+   "bounty": 73,
+   "lifeCost": 2,
+   "flying": false,
+   "boss": false,
+   "desc": "免疫90%法术伤害，免疫一切火焰伤害（喷火器/点燃/火焰地面/火柱统统无效）。攻击自带灼烧：受害者每秒受到20点灼烧伤害，持续3秒；死亡后点燃附近地面4秒，站在火焰中的单位每秒受到10点伤害（敌我不分，太阳人同类豁免）",
+   "introLv": 10
+  },
+  {
+   "key": "muter",
+   "name": "歪星禁言者",
+   "emoji": "🔇",
+   "hp": 640,
+   "bounty": 40,
+   "lifeCost": 1,
+   "flying": false,
+   "boss": false,
+   "desc": "以自身为圆心3格内释放沉默领域：范围内防御塔与士兵的技能全部失效（技能不可购买、不可触发），英雄不受影响；领域随其移动实时生效，击杀它或等它走远即可解除",
+   "introLv": 10
+  },
+  {
+   "key": "assault",
+   "name": "歪星突击兵",
+   "emoji": "🪖",
+   "hp": 400,
+   "bounty": 20,
+   "lifeCost": 1,
+   "flying": false,
+   "boss": false,
+   "desc": "免疫20%物理伤害（防弹护甲）。远程突击步枪：射程3格，5连发（每发间隔0.2秒）后填装1.5秒，射击时站定；被士兵/英雄拦截时掏出小刀近战（21~28伤害）",
+   "introLv": 10
+  },
+  {
+   "key": "dogBoss",
+   "name": "走狗湛",
+   "emoji": "🐶",
+   "hp": 12000,
+   "bounty": 600,
+   "lifeCost": 99,
+   "flying": false,
+   "boss": true,
+   "desc": "歪星神殿大祭司，歪星人最忠诚的走狗。伤害∞：吞噬1.2格内所有单位（含英雄，瞬杀）；进家直接战败！每隔5秒对天嚎叫5秒（停止前进），每次嚎叫对全场士兵与英雄造成50~60真实伤害；每隔15秒自我强化：恢复1000血量、移速+0.1格/秒（最多5层）",
+   "introLv": 11
+  },
+  {
+   "key": "eyeBoss",
+   "name": "全视之眼",
+   "emoji": "👁️‍🗨️",
+   "hp": 4000,
+   "bounty": 150,
+   "lifeCost": 6,
+   "flying": false,
+   "boss": false,
+   "desc": "神殿小BOSS，两条命。免疫75%法术伤害；每10秒凝视全场（引导4秒，期间不能移动），成功后随机削弱5座防御塔+全部士兵与英雄：伤害-25%、攻速-25%，持续5秒。第一条命打完后化身为👁️残体（2000血，数值全面衰减）",
+   "introLv": 11
+  },
+  {
+   "key": "eye",
+   "name": "全视之眼·残",
+   "emoji": "👁️",
+   "hp": 2000,
+   "bounty": 0,
+   "lifeCost": 6,
+   "flying": false,
+   "boss": false,
+   "desc": "全视之眼的第二形态：血量2000，伤害55-70、魔免降至50%、移速0.5格/秒、凝视周期延长至14秒且削弱效果降至15%。不再提供赏金与经验（已在第一形态结算）",
+   "introLv": 11
+  },
+  {
+   "key": "cloudGod",
+   "name": "云神者",
+   "emoji": "☁️",
+   "hp": 1000,
+   "bounty": 0,
+   "lifeCost": 1,
+   "flying": false,
+   "boss": false,
+   "desc": "祭司召唤/变身而来的云端精英。不提供赏金（召唤惩罚）；每隔7秒召唤一朵天气云（🌥️→🌧️→🌨️轮换）",
+   "introLv": 11
+  },
+  {
+   "key": "priest",
+   "name": "邪祟祭司",
+   "emoji": "🦹‍♂️",
+   "hp": 850,
+   "bounty": 42,
+   "lifeCost": 1,
+   "flying": false,
+   "boss": false,
+   "desc": "免疫60%法术伤害。靠近神秘祭坛🛕会停下祷告4秒，成功召唤一只云神者☁️（一生仅一次），随后继续前进；血量降至350以下会原地变身云神者（3.5秒，期间不能移动），变身成功血量恢复",
+   "introLv": 11
+  },
+  {
+   "key": "jester",
+   "name": "歪星弄臣",
+   "emoji": "🤡",
+   "hp": 750,
+   "bounty": 42,
+   "lifeCost": 1,
+   "flying": false,
+   "boss": false,
+   "desc": "手提惊喜礼盒🎁：登场8~11秒后爆炸，对周围1.5格内士兵/英雄/骑士/守卫造成100真实伤害，自身同归于尽，并爆出一只随机大怪（大怪不提供赏金但有经验）。移速1格/秒+必炸机制使其永远走不到基地",
+   "introLv": 11
+  },
+  {
+   "key": "weatherCloud",
+   "name": "祥云",
+   "emoji": "🌥️",
+   "hp": 360,
+   "bounty": 10,
+   "lifeCost": 1,
+   "flying": false,
+   "boss": false,
+   "desc": "云神者召唤的天气云。免疫50%物理伤害",
+   "introLv": 11
+  },
+  {
+   "key": "weatherRain",
+   "name": "雨云",
+   "emoji": "🌧️",
+   "hp": 360,
+   "bounty": 10,
+   "lifeCost": 1,
+   "flying": false,
+   "boss": false,
+   "desc": "云神者召唤的天气云。免疫50%法术伤害",
+   "introLv": 11
+  },
+  {
+   "key": "weatherSnow",
+   "name": "雪云",
+   "emoji": "🌨️",
+   "hp": 360,
+   "bounty": 10,
+   "lifeCost": 1,
+   "flying": false,
+   "boss": false,
+   "desc": "云神者召唤的天气云。物理与法术伤害各免疫50%",
+   "introLv": 11
+  },
+  {
+   "key": "bug",
+   "name": "邪虫",
+   "emoji": "🪳",
+   "hp": 230,
+   "bounty": 16,
+   "lifeCost": 1,
+   "flying": false,
+   "boss": false,
+   "desc": "免疫50%法术伤害。恶魔😈的真正来源！靠近士兵/英雄1.2格内会直接寄生：每0.1秒造成10点真实伤害直到目标死亡，寄生成功后邪虫死亡；被寄生的士兵死亡时在原地孵化一只恶魔，英雄被寄生吸干则自然死亡",
+   "introLv": 11
+  },
+  {
+   "key": "shard",
+   "name": "歪星人碎片",
+   "emoji": "🧩",
+   "hp": 3000,
+   "bounty": 0,
+   "lifeCost": 0,
+   "flying": false,
+   "boss": false,
+   "desc": "歪星人碎裂后的能量碎片：3000血、1格/秒、60~80伤害，可被士兵/英雄拦截。会主动向王座移动，每回归一个碎片，歪星人回复1800生命",
+   "introLv": 12
+  },
+  {
+   "key": "phantomTwin",
+   "name": "虚影双子队",
+   "emoji": "👥",
+   "hp": 2000,
+   "bounty": 108,
+   "lifeCost": 4,
+   "flying": false,
+   "boss": false,
+   "desc": "免疫70%物理伤害。两道共生的虚影：每隔14秒根据自己的当前血量状态分裂出两个相应血量的虚影👤（分裂体赏金1/3且会继续复制）。双子同频共振，越打越多",
+   "introLv": 12
+  },
+  {
+   "key": "phantom",
+   "name": "虚影",
+   "emoji": "👤",
+   "hp": 1000,
+   "bounty": 57,
+   "lifeCost": 2,
+   "flying": false,
+   "boss": false,
+   "desc": "免疫70%物理伤害。每隔18秒自我复制一个完全相同的自己（当前血量状态一并复制）；复制体赏金只有本体的1/3，且复制体也会继续复制——不尽快消灭，虚影将指数淹没防线",
+   "introLv": 12
+  }
+ ],
+ "hero": {
+  "name": "艾尔·普里莫",
+  "emoji": "🦸‍♂️",
+  "title": "英雄 · 近战拳斗士",
+  "stats": [
+   "❤️ 600 血（每级 +10%）",
+   "👊 每拳 10-18 伤害（每级 +10%）",
+   "⏱️ 0.25 秒一拳（每秒 4 拳）",
+   "👟 移速 2 格/秒",
+   "⬆️ 最高 11 级，击杀敌人获得经验",
+   "💀 阵亡后 20 秒原地复活"
+  ],
+  "skills": [
+   {
+    "name": "连拳",
+    "desc": "每秒 4 拳连续出击，每拳 10-18 物理伤害，可打断敌人前进。"
+   },
+   {
+    "name": "肘击（每 24 拳）",
+    "desc": "第 24 拳自动变成肘击：25-32 伤害，并对 1.5 格内其他敌人造成 60% 溅射。"
+   },
+   {
+    "name": "上勾拳（30 秒一次）",
+    "desc": "对非 BOSS 敌人直接秒杀；冷却随等级缩短，最短 10 秒。"
+   },
+   {
+    "name": "尖刺反伤",
+    "desc": "受到攻击时反弹 20% 伤害，每升 1 级 +2%，最高 90%。"
+   },
+   {
+    "name": "狂暴",
+    "desc": "击杀敌人后进入狂暴 5 秒：攻速与移速翻倍。"
+   },
+   {
+    "name": "陨石（主动技能）",
+    "desc": "点击路径释放，陨石落下造成 65-78 范围伤害，并留下岩浆池持续灼烧。"
+   }
+  ]
+ },
+ "reinforce": {
+  "name": "太空援兵",
+  "emoji": "🤺",
+  "hp": 220,
+  "damage": "18-25",
+  "armor": "25%",
+  "speed": "1.4 格/秒",
+  "range": "3 格",
+  "life": "8 秒",
+  "desc": "远程援兵：点击路径部署，落地即在 3 格内射击并拦截敌人，8 秒后撤离"
+ }
+};
+
+function cxArr(s) {
+  if (!s) return null;
+  try { return JSON.parse(s.replace(/'/g, '"')); } catch (e) { return null; }
+}
+function cxRangeText(arr) {
+  if (!arr) return '';
+  const a = arr[0], b = arr[arr.length - 1];
+  if (String(a) === String(b)) return String(a);
+  return a + ' → ' + b;
+}
+function cxDmgText(dmg) {
+  if (!dmg) return '';
+  const fmt = v => Array.isArray(v) ? v.join('-') : String(v);
+  const a = fmt(dmg[0]), b = fmt(dmg[dmg.length - 1]);
+  return a === b ? a : a + ' → ' + b;
+}
+function cxTowerUnlocked(t) {
+  return (t.introLv === 0) || ((state.cleared || 0) >= t.introLv);
+}
+function cxMonsterSeen(m) {
+  if (state.seen && state.seen[m.key]) return true;
+  return (m.introLv || 0) < (state.cleared || 0);
+}
+
+function cxRender(tab) {
+  const body = document.getElementById('cxBody');
+  if (!body) return;
+  let html = '';
+  if (tab === 'tower') {
+    let unlocked = 0;
+    CODEX.towers.forEach(t => {
+      const ok = cxTowerUnlocked(t);
+      if (ok) unlocked++;
+      if (!ok) {
+        html += '<div class="cx-card locked">' +
+          '<div class="cx-top"><span class="cx-emoji">🔒</span><span class="cx-name">？？？</span></div>' +
+          '<div class="cx-lock-hint">通关第 ' + t.introLv + ' 关解锁</div></div>';
+        return;
+      }
+      const dmg = cxArr(t.damage), rng = cxArr(t.range), spd = cxArr(t.attackSpeed);
+      let sk = '';
+      (t.skills || []).forEach(k => { sk += '<div><b>' + k.name + '</b>' + (k.cost ? '（' + k.cost + '💰）' : '') + ' ' + k.desc + '</div>'; });
+      html += '<div class="cx-card">' +
+        '<div class="cx-top"><span class="cx-emoji">' + t.emoji + '</span><span class="cx-name">' + t.name + '</span></div>' +
+        '<div class="cx-meta">' + t.cost + '💰' + (rng ? ' · 射程 ' + cxRangeText(rng) + ' 格' : '') + '</div>' +
+        (dmg ? '<div class="cx-line">伤害 ' + cxDmgText(dmg) + '</div>' : '') +
+        (spd ? '<div class="cx-line">攻速 ' + cxRangeText(spd) + ' 秒</div>' : '') +
+        (sk ? '<div class="cx-skills">' + sk + '</div>' : '') +
+        '</div>';
+    });
+    document.getElementById('cxCntTower').textContent = unlocked + '/' + CODEX.towers.length;
+  } else if (tab === 'monster') {
+    let seen = 0;
+    CODEX.enemies.forEach(m => {
+      const ok = cxMonsterSeen(m);
+      if (ok) seen++;
+      if (!ok) {
+        html += '<div class="cx-card locked">' +
+          '<div class="cx-top"><span class="cx-emoji">🔒</span><span class="cx-name">？？？</span></div>' +
+          '<div class="cx-lock-hint">尚未遭遇</div></div>';
+        return;
+      }
+      html += '<div class="cx-card">' +
+        '<div class="cx-top"><span class="cx-emoji">' + m.emoji + '</span><span class="cx-name">' + m.name +
+        (m.boss ? '<span class="cx-tag">BOSS</span>' : (m.flying ? '<span class="cx-tag">飞行</span>' : '')) + '</span></div>' +
+        '<div class="cx-meta">❤️ ' + m.hp + ' · 💰 ' + m.bounty + ' · 漏怪 -' + m.lifeCost + '</div>' +
+        '<div class="cx-desc">' + (m.desc || '') + '</div></div>';
+    });
+    document.getElementById('cxCntMonster').textContent = seen + '/' + CODEX.enemies.length;
+  } else {
+    const h = CODEX.hero, r = CODEX.reinforce;
+    html = '<div class="cx-card cx-hero">' +
+      '<div class="big">' + h.emoji + '</div>' +
+      '<div class="info"><h3>' + h.name + '</h3>' +
+      '<p style="color:#ffd84d;margin-bottom:6px">' + (h.title || '英雄') + '</p>' +
+      (h.stats || []).map(x => '<p>' + x + '</p>').join('') +
+      '</div></div>' +
+      '<div class="cx-card cx-hero">' +
+      '<div class="info"><h3>技能</h3>' +
+      (h.skills || []).map(k => '<p style="margin-bottom:6px"><b style="color:#ffd84d">' + k.name + '</b>　' + k.desc + '</p>').join('') +
+      '</div></div>' +
+      '<div class="cx-card cx-hero">' +
+      '<div class="big">' + r.emoji + '</div>' +
+      '<div class="info"><h3>' + r.name + '</h3>' +
+      '<p>❤️ ' + r.hp + ' · 攻击 ' + r.damage + ' · 护甲 ' + r.armor + ' · 移速 ' + r.speed + '</p>' +
+      '<p>射程 ' + r.range + ' · 存在 ' + r.life + '</p>' +
+      '<p style="color:#9db8a6">' + r.desc + '</p></div></div>';
+    document.getElementById('cxCntHero').textContent = '2/2';
+  }
+  body.innerHTML = html;
+}
+
+let cxTab = 'tower';
+function cxOpen() {
+  document.getElementById('codex').classList.add('show');
+  cxRender(cxTab);
+}
+function cxClose() {
+  document.getElementById('codex').classList.remove('show');
+}
+
+  
 const SAVE_KEY = 'earthDefense.campaign.v1';
 const MAX_LEVELS = 13;
 
@@ -582,9 +2172,23 @@ function loadSave() {
   if (d) {
     state.cleared = Math.max(0, Math.min(MAX_LEVELS, parseInt(d.cleared, 10) || 0));
     state.stars = (d.stars && typeof d.stars === 'object') ? d.stars : {};
+    state.seen = (d.seen && typeof d.seen === 'object') ? d.seen : {};
+    state.upg = (d.upg && typeof d.upg === 'object') ? d.upg : { tower: 0, hero: 0, reinf: 0, meteor: 0 };
+    state.diff = (d.diff === 'easy' || d.diff === 'hard') ? d.diff : 'normal';
+    state.ach = (d.ach && typeof d.ach === 'object') ? d.ach : {};
+    state.hardCleared = Array.isArray(d.hardCleared) ? d.hardCleared : [];
+    state.diffCleared = (d.diffCleared && typeof d.diffCleared === 'object') ? d.diffCleared : {};
   } else {
     state.cleared = 0;
     state.stars = {};
+    state.seen = {};
+    state.upg = { tower: 0, hero: 0, reinf: 0, meteor: 0 };
+  state.diffCleared = {};
+  state.hardCleared = [];
+    state.diff = 'normal';
+    state.ach = {};
+    state.hardCleared = [];
+    state.diffCleared = {};
   }
 }
 
@@ -598,7 +2202,13 @@ function writeSave() {
     localStorage.setItem(SAVE_KEY, JSON.stringify({
       v: 1,
       cleared: state.cleared,
-      stars: state.stars
+      stars: state.stars,
+      seen: state.seen || {},
+      upg: state.upg || {},
+      diff: state.diff || 'normal',
+      ach: state.ach || {},
+      hardCleared: state.hardCleared || [],
+      diffCleared: state.diffCleared || {},
     }));
   } catch (e) {}
 }
@@ -608,10 +2218,16 @@ function levelState(id) {
   if (id === state.cleared) return 'next';
   return 'locked';
 }
+function achStarBonus() {
+  const a = state.ach || {};
+  let b = 0;
+  ACH.forEach(x => { if (x.star && a[x.k]) b += x.star; });
+  return b;
+}
 function totalStars() {
   let s = 0;
   for (const k in state.stars) s += state.stars[k];
-  return s;
+  return s + achStarBonus();
 }
 function regionUnlocked(r) {
   return state.cleared >= r.start;
@@ -1065,6 +2681,36 @@ canvas.addEventListener('touchend', (e) => {
 // 按钮
 document.getElementById('btnIn').onclick = () => zoomAt(W / 2, H / 2, 1.25);
 document.getElementById('btnOut').onclick = () => zoomAt(W / 2, H / 2, 0.8);
+
+// ==================== 📖 图鉴事件 ====================
+
+document.querySelectorAll('.diff-btn').forEach(b => b.addEventListener('click', (e) => { e.stopPropagation(); diffSet(b.dataset.d); }));
+diffApplyUI();
+document.getElementById('tipBtn').addEventListener('click', tipOpen);
+document.getElementById('tpPrev').addEventListener('click', () => tipShow(tipIdx - 1));
+document.getElementById('tpNext').addEventListener('click', () => tipShow(tipIdx + 1));
+document.getElementById('tpClose').addEventListener('click', tipClose);
+document.getElementById('tipsPanel').addEventListener('click', (e) => { if (e.target.id === 'tipsPanel') tipClose(); });
+document.getElementById('achBtn').addEventListener('click', achOpen);
+document.getElementById('achClose').addEventListener('click', achClose);
+document.getElementById('ach').addEventListener('click', (e) => { if (e.target.id === 'ach') achClose(); });
+document.getElementById('upgBtn').addEventListener('click', upgOpen);
+document.getElementById('upClose').addEventListener('click', upgClose);
+document.getElementById('upReset').addEventListener('click', upgReset);
+document.getElementById('upg').addEventListener('click', (e) => { if (e.target.id === 'upg') upgClose(); });
+window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { upgClose(); cxClose(); } });
+
+document.getElementById('codexBtn').addEventListener('click', cxOpen);
+document.getElementById('codexClose').addEventListener('click', cxClose);
+document.getElementById('codex').addEventListener('click', (e) => { if (e.target.id === 'codex') cxClose(); });
+document.querySelectorAll('.cx-tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.cx-tab').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  cxTab = t.dataset.tab;
+  cxRender(cxTab);
+}));
+window.addEventListener('keydown', (e) => { if (e.key === 'Escape') cxClose(); });
+
 document.getElementById('btnFit').onclick = () => {
   intro.done = true;
   const f = fitCam();
@@ -1076,8 +2722,10 @@ document.getElementById('feClose').onclick = () => document.getElementById('file
 document.getElementById('shade').onclick = closeCard;
 
 document.getElementById('btnReset').onclick = () => {
+  if (!confirm('重置战役进度？星级和强化也会一起清空。')) return;
   state.cleared = 0;
   state.stars = {};
+  state.upg = { tower: 0, hero: 0, reinf: 0, meteor: 0 };
   writeSave();
   updateHud();
   const f = fitCam();
@@ -1231,13 +2879,13 @@ function showFileErr() {
   el.classList.add('show');
 }
 
-async function enterLevel(lv) {
+async function enterLevel(lv, extraQuery) {
   let url = '';
   try {
     closeCard();
     await detectLevelDir();
     if (!LEVEL_DIR_OK) { showFileErr(); return; }
-    url = levelPath(lv.id);
+    url = levelPath(lv.id) + (extraQuery || '');
     if (!USE_IFRAME) {
       location.href = url;      // 本地双击打开：直接跳转，靠 bridge.js 的返回按钮回来
       return;
@@ -2476,7 +4124,10 @@ function drawFlag(lv, st, t, hover) {
   const top = topY + 6 * s;
 
   let c1, c2, edge;
-  if (done) { c1 = '#f3c33f'; c2 = '#c98a1e'; edge = 'rgba(255,235,170,.9)'; }
+  const dcl = (state.diffCleared || {})[lv.id];
+  if (done && dcl === 'hard') { c1 = '#ff7b6b'; c2 = '#a11f2a'; edge = 'rgba(255,200,190,.95)'; }
+  else if (done && dcl === 'easy') { c1 = '#5be08a'; c2 = '#1f8f52'; edge = 'rgba(190,255,215,.92)'; }
+  else if (done) { c1 = '#f3c33f'; c2 = '#c98a1e'; edge = 'rgba(255,235,170,.9)'; }
   else if (available) { c1 = '#6fe08a'; c2 = '#2f9e52'; edge = 'rgba(190,255,205,.95)'; }
   else { c1 = '#5d646c'; c2 = '#3d434a'; edge = 'rgba(150,160,170,.5)'; }
 
@@ -2498,7 +4149,7 @@ function drawFlag(lv, st, t, hover) {
   ctx.stroke();
 
   // 旗面编号
-  ctx.fillStyle = done ? 'rgba(60,38,0,.92)' : (available ? 'rgba(8,48,20,.92)' : 'rgba(225,230,235,.75)');
+  ctx.fillStyle = done ? (dcl === 'hard' ? 'rgba(255,240,235,.95)' : 'rgba(60,38,0,.92)') : (available ? 'rgba(8,48,20,.92)' : 'rgba(225,230,235,.75)');
   ctx.font = 'bold ' + (20 * s) + 'px ' + FONT_UI;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
@@ -2685,5 +4336,7 @@ requestAnimationFrame(frame);
 
 })();
 </script>
+
+
 </body>
 </html>
