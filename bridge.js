@@ -229,7 +229,7 @@ window.__campaignBridge = 1;
   // ---------------------------------------------------------------
   //  🏅 成就：关卡内事件统计
   // ---------------------------------------------------------------
-  var ST = { kills: 0, bossKills: 0, stunKills: 0, crits: 0, upper: 0, reinfKills: 0, hooked: false };
+  var ST = { kills: 0, bossKills: 0, stunKills: 0, crits: 0, upper: 0, reinfKills: 0, usedAid: false, hooked: false };
 
   function grant(key) {
     try {
@@ -248,7 +248,7 @@ window.__campaignBridge = 1;
     var M = {
       b_wai: '歪贺人', b_tree: '歪树人', b_air: '空军将领', b_dog: '走狗湛', b_alien: '歪星人',
       first_blood: '第一滴血', first_clear: '初战告捷', first_upg: '星之祭坛', first_reinf: '初次召唤',
-      meteor6: '天罚', stun10: '定身罗网', hero6: '拳王', uppercut3: '上勾拳处刑',
+      noreinf: '自力更生', stun10: '定身罗网', hero6: '拳王', uppercut3: '上勾拳处刑',
       reinf3: '挡我者死', kills100: '百人斩', crit50: '神射手',
       noflaw: '铁壁', clutch1: '险胜', few4: '极简主义', fiveTowers: '塔的艺术家', hardAll: '硬骨头',
       clear5: '森林行者', clear10: '势如破竹', clear13: '全境平定', star3: '三星初现',
@@ -278,6 +278,20 @@ window.__campaignBridge = 1;
     ST.critM = twLv >= 7 ? 2.0 : 1.8;
     ST.heroLv6 = (((sv0.upg || {}).hero || 0)) >= 6;
     ST.reinf5 = (((sv0.upg || {}).reinf || 0)) >= 5;
+
+    // 记录是否使用过援兵 / 陨石（用于「自力更生」成就）
+    try {
+      if (typeof spawnReinforce === 'function' && !spawnReinforce.__hooked) {
+        var _origReinf = spawnReinforce;
+        window.spawnReinforce = function () { ST.usedAid = true; return _origReinf.apply(this, arguments); };
+        window.spawnReinforce.__hooked = true;
+      }
+      if (typeof castHeroMeteor === 'function' && !castHeroMeteor.__hooked) {
+        var _origMeteor = castHeroMeteor;
+        window.castHeroMeteor = function () { ST.usedAid = true; return _origMeteor.apply(this, arguments); };
+        window.castHeroMeteor.__hooked = true;
+      }
+    } catch (e) {}
 
     var origTD = Enemy.prototype.takeDamage;
     Enemy.prototype.takeDamage = function (dmg, type, src) {
@@ -359,6 +373,7 @@ window.__campaignBridge = 1;
       if (g.lives >= maxLives) grant('noflaw');
       if (g.lives === 1) grant('clutch1');
       if (g.towers && g.towers.length <= 4) grant('few4');
+      if (!ST.usedAid) grant('noreinf');
       if (g.towers && g.towers.length >= 8) grant('towers8');
       var sv = readSave();
       // 记录"最高难度通关"（easy < normal < hard）
